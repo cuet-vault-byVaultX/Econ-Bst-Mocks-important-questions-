@@ -1,0 +1,1983 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VaultX - NTA CUET CBT Portal</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Inter Font & Lucide Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        /* Custom scrollbar to keep it look sleek */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-[#f3f7fa] text-slate-800 min-h-screen flex flex-col">
+
+    <!-- TOP HEADER: NTA & VaultX Branding -->
+    <header class="bg-white border-b border-slate-200 px-4 py-3 flex items-center justify-between sticky top-0 z-50 shadow-sm">
+        <div class="flex items-center gap-3">
+            <div class="bg-blue-600 text-white font-extrabold px-3 py-1.5 rounded text-lg tracking-wider shadow-sm">
+                VaultX
+            </div>
+            <div class="hidden sm:block h-6 w-px bg-slate-300"></div>
+            <span class="text-xs sm:text-sm font-semibold text-slate-500 uppercase tracking-wider hidden sm:inline-block">
+                CUET UG 2026 Online Practice Portal
+            </span>
+        </div>
+        <div class="flex items-center gap-4">
+            <div class="bg-blue-50 border border-blue-200 px-3 py-1 rounded text-xs font-semibold text-blue-700 hidden md:block">
+                Domain Specific Subject Tests
+            </div>
+            <div class="text-xs text-slate-500 font-medium">
+                Server Time: <span class="text-slate-800 font-bold" id="server-clock">--:--:--</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN VIEW CONTAINER -->
+    <main id="main-content" class="flex-1 flex flex-col max-w-[1600px] w-full mx-auto p-3 sm:p-4 gap-4">
+        
+        <!-- ==================== VIEW 1: LANDING DASHBOARD ==================== -->
+        <div id="view-dashboard" class="w-full max-w-4xl mx-auto space-y-6 py-6">
+            <!-- Welcome Jumbotron -->
+            <div class="bg-gradient-to-br from-slate-900 via-blue-900 to-indigo-950 rounded-2xl p-6 sm:p-8 text-white shadow-xl relative overflow-hidden">
+                <div class="absolute right-0 bottom-0 opacity-10 pointer-events-none transform translate-y-12 translate-x-12">
+                    <i data-lucide="graduation-cap" class="w-96 h-96"></i>
+                </div>
+                <div class="relative z-10 space-y-4">
+                    <span class="bg-blue-500/30 text-blue-300 text-xs font-extrabold uppercase px-3 py-1 rounded-full tracking-widest">
+                        CUET (UG) 2026 Mock Series
+                    </span>
+                    <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+                        Perfect Your Rank with <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-teal-300">VaultX Mocks</span>
+                    </h1>
+                    <p class="text-slate-300 max-w-2xl text-sm sm:text-base leading-relaxed">
+                        Practice real computer-based tests designed strictly according to NTA guidelines, utilizing standard marking schemes, and question palettes. Prepare to dominate class boundaries.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Exam Regulations Notice -->
+            <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-4">
+                <div class="flex items-center gap-2 text-amber-600 font-bold text-sm uppercase tracking-wider">
+                    <i data-lucide="alert-circle" class="w-5 h-5"></i>
+                    Official NTA Exam Marking & Duration Scheme
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div class="bg-slate-50 p-3 rounded-lg border border-slate-100 flex items-center gap-3">
+                        <div class="bg-green-100 text-green-700 p-2 rounded-md"><i data-lucide="plus-circle" class="w-5 h-5"></i></div>
+                        <div>
+                            <div class="text-xs text-slate-500">Correct Attempt</div>
+                            <div class="text-sm font-bold text-slate-800">+5 Marks</div>
+                        </div>
+                    </div>
+                    <div class="bg-slate-50 p-3 rounded-lg border border-slate-100 flex items-center gap-3">
+                        <div class="bg-red-100 text-red-700 p-2 rounded-md"><i data-lucide="minus-circle" class="w-5 h-5"></i></div>
+                        <div>
+                            <div class="text-xs text-slate-500">Incorrect Attempt</div>
+                            <div class="text-sm font-bold text-slate-800">-1 Mark Penalty</div>
+                        </div>
+                    </div>
+                    <div class="bg-slate-50 p-3 rounded-lg border border-slate-100 flex items-center gap-3">
+                        <div class="bg-slate-200 text-slate-600 p-2 rounded-md"><i data-lucide="timer" class="w-5 h-5"></i></div>
+                        <div>
+                            <div class="text-xs text-slate-500">Time Limit</div>
+                            <div class="text-sm font-bold text-slate-800">60 Minutes per Subject</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Test List Grids -->
+            <div class="space-y-4">
+                <h3 class="text-lg font-bold text-slate-800 flex items-center gap-2">
+                    <i data-lucide="book-open" class="w-5 h-5 text-blue-600"></i>
+                    Available Practice Domain Exams
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- ECO Mock card 1 -->
+                    <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm hover:border-blue-300 transition-all duration-200 group flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="bg-indigo-100 text-indigo-800 text-xs font-bold px-2.5 py-1 rounded">Economics</span>
+                                <span class="text-xs text-slate-400 font-medium">50 MCQs • 250 Marks</span>
+                            </div>
+                            <h4 class="text-base font-bold text-slate-800 group-hover:text-blue-600 transition-colors">Economics Mock - Variant 1</h4>
+                            <p class="text-xs text-slate-500 mt-2 leading-relaxed">
+                                Core questions targeting Microeconomics, Macroeconomics, and Indian Economic Development (IED) NCERT chapters.
+                            </p>
+                        </div>
+                        <button onclick="initializeTestLaunch('eco1')" class="mt-4 w-full bg-slate-900 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded-lg text-sm transition-all flex items-center justify-center gap-2">
+                            Launch NTA Interface
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+
+                    <!-- ECO Mock card 2 -->
+                    <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm hover:border-blue-300 transition-all duration-200 group flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="bg-indigo-100 text-indigo-800 text-xs font-bold px-2.5 py-1 rounded">Economics</span>
+                                <span class="text-xs text-slate-400 font-medium">50 MCQs • 250 Marks</span>
+                            </div>
+                            <h4 class="text-base font-bold text-slate-800 group-hover:text-blue-600 transition-colors">Economics Mock - Variant 2</h4>
+                            <p class="text-xs text-slate-500 mt-2 leading-relaxed">
+                                Balanced focus covering production mechanics, macro monetary indices, and development milestones.
+                            </p>
+                        </div>
+                        <button onclick="initializeTestLaunch('eco2')" class="mt-4 w-full bg-slate-900 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded-lg text-sm transition-all flex items-center justify-center gap-2">
+                            Launch NTA Interface
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+
+                    <!-- BST Mock card 1 -->
+                    <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm hover:border-blue-300 transition-all duration-200 group flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-1 rounded">Business Studies</span>
+                                <span class="text-xs text-slate-400 font-medium">50 MCQs • 250 Marks</span>
+                            </div>
+                            <h4 class="text-base font-bold text-slate-800 group-hover:text-blue-600 transition-colors">Business Studies Mock - Variant 1</h4>
+                            <p class="text-xs text-slate-500 mt-2 leading-relaxed">
+                                Focus on Management definitions, Scientific principles, Financial Leverage, Markets, and Consumer protection framework.
+                            </p>
+                        </div>
+                        <button onclick="initializeTestLaunch('bst1')" class="mt-4 w-full bg-slate-900 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded-lg text-sm transition-all flex items-center justify-center gap-2">
+                            Launch NTA Interface
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+
+                    <!-- BST Mock card 2 -->
+                    <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm hover:border-blue-300 transition-all duration-200 group flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-1 rounded">Business Studies</span>
+                                <span class="text-xs text-slate-400 font-medium">50 MCQs • 250 Marks</span>
+                            </div>
+                            <h4 class="text-base font-bold text-slate-800 group-hover:text-blue-600 transition-colors">Business Studies Mock - Variant 2</h4>
+                            <p class="text-xs text-slate-500 mt-2 leading-relaxed">
+                                Elite mock targeting functional foremanship, staffing vs HRM, money market tools, and entrepreneurship dynamics.
+                            </p>
+                        </div>
+                        <button onclick="initializeTestLaunch('bst2')" class="mt-4 w-full bg-slate-900 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded-lg text-sm transition-all flex items-center justify-center gap-2">
+                            Launch NTA Interface
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== VIEW 2: CBT ASSESSMENT SYSTEM ==================== -->
+        <div id="view-exam-cbt" class="hidden flex-1 flex flex-col md:flex-row gap-4 h-full">
+            
+            <!-- Left Panel: Instruction/Question Stream -->
+            <div class="flex-1 bg-white border border-slate-200 rounded-xl shadow-sm flex flex-col justify-between overflow-hidden">
+                <!-- Question Top Header -->
+                <div class="bg-slate-50 border-b border-slate-200 px-4 py-3 flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                        <span class="bg-blue-600 text-white text-xs font-extrabold px-2.5 py-1 rounded">Section A</span>
+                        <h2 class="text-sm font-bold text-slate-700 uppercase" id="current-subject-label">Economics Domain Mock</h2>
+                    </div>
+                    <div class="text-xs font-semibold text-slate-500 flex items-center gap-1">
+                        Question Status: <span id="current-question-state-badge" class="font-bold text-red-600">Not Answered</span>
+                    </div>
+                </div>
+
+                <!-- Actual Question Layout Space -->
+                <div class="p-6 flex-1 overflow-y-auto max-h-[500px]" id="question-text-viewport">
+                    <!-- Loaded dynamically via js -->
+                    <div class="animate-pulse space-y-4">
+                        <div class="h-4 bg-slate-200 rounded w-1/4"></div>
+                        <div class="h-4 bg-slate-200 rounded w-3/4"></div>
+                        <div class="space-y-2">
+                            <div class="h-10 bg-slate-100 rounded"></div>
+                            <div class="h-10 bg-slate-100 rounded"></div>
+                            <div class="h-10 bg-slate-100 rounded"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CBT Interactive Standard Navigation Controls footer -->
+                <div class="bg-slate-100 border-t border-slate-200 p-4 flex flex-wrap items-center justify-between gap-2.5">
+                    <div class="flex items-center gap-2">
+                        <button onclick="actionMarkForReview()" class="bg-amber-500 hover:bg-amber-600 text-white font-semibold text-xs sm:text-sm px-4 py-2.5 rounded shadow-sm transition-all">
+                            Mark for Review & Next
+                        </button>
+                        <button onclick="actionClearResponse()" class="bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold text-xs sm:text-sm px-4 py-2.5 rounded shadow-sm transition-all">
+                            Clear Response
+                        </button>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="navigateQuestion(-1)" class="bg-slate-700 hover:bg-slate-800 text-white font-semibold text-xs sm:text-sm px-4 py-2.5 rounded shadow-sm transition-all">
+                            Previous
+                        </button>
+                        <button onclick="actionSaveAndNext()" class="bg-green-600 hover:bg-green-700 text-white font-bold text-xs sm:text-sm px-5 py-2.5 rounded shadow-sm transition-all flex items-center gap-1.5">
+                            Save & Next
+                            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel: Student Profiling & NTA Questions Grid Palette -->
+            <div class="w-full md:w-80 flex flex-col gap-4 shrink-0">
+                
+                <!-- Timing Counter & Mini Profile Card -->
+                <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <div class="bg-slate-100 p-2 rounded-full border border-slate-200 text-slate-500">
+                            <i data-lucide="user" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <div class="text-xs font-bold text-slate-800">Candidate Student</div>
+                            <div class="text-[10px] text-slate-400">VaultX Practice Session</div>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Time Left</div>
+                        <div id="cbt-countdown-timer" class="text-lg font-extrabold text-red-600 tabular-nums">60:00</div>
+                    </div>
+                </div>
+
+                <!-- Palette Legend Block -->
+                <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm space-y-3">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">Legend Indicators</h3>
+                    <div class="grid grid-cols-2 gap-2 text-[10px] font-semibold text-slate-600">
+                        <div class="flex items-center gap-1.5">
+                            <span id="legend-count-not-visited" class="w-5 h-5 rounded bg-slate-200 border border-slate-300 flex items-center justify-center text-[10px] font-bold text-slate-700">0</span>
+                            Not Visited
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <span id="legend-count-not-answered" class="w-5 h-5 rounded bg-red-600 text-white flex items-center justify-center text-[10px] font-bold">0</span>
+                            Not Answered
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <span id="legend-count-answered" class="w-5 h-5 rounded bg-green-600 text-white flex items-center justify-center text-[10px] font-bold">0</span>
+                            Answered
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <span id="legend-count-marked-review" class="w-5 h-5 rounded bg-purple-600 text-white flex items-center justify-center text-[10px] font-bold">0</span>
+                            Marked for Review
+                        </div>
+                        <div class="flex items-center gap-1.5 col-span-2">
+                            <div class="relative">
+                                <span id="legend-count-answered-marked" class="w-5 h-5 rounded bg-purple-600 text-white flex items-center justify-center text-[10px] font-bold">0</span>
+                                <span class="absolute -bottom-1 -right-1 w-2.5 h-2.5 bg-green-500 rounded-full border border-white"></span>
+                            </div>
+                            Answered & Marked for Review
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question Grid Navigation Palette -->
+                <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm flex-1 flex flex-col justify-between min-h-[300px]">
+                    <div>
+                        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3" id="palette-subject-header">Question Grid</h3>
+                        <div class="grid grid-cols-5 gap-2 max-h-[220px] overflow-y-auto pr-1" id="palette-grid-viewport">
+                            <!-- Populated through script -->
+                        </div>
+                    </div>
+
+                    <div class="pt-4 border-t border-slate-100 mt-4">
+                        <button onclick="confirmSubmitTestModal()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2.5 rounded-lg text-sm shadow transition-all">
+                            Submit Final Paper
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ==================== VIEW 3: LIVE ANALYTICAL SCORECARD ==================== -->
+        <div id="view-results" class="hidden w-full max-w-4xl mx-auto space-y-6 py-6">
+            
+            <!-- Result Splash Jumbotron -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 text-center shadow-lg space-y-4">
+                <div class="inline-flex items-center justify-center p-4 bg-blue-50 text-blue-600 rounded-full">
+                    <i data-lucide="award" class="w-12 h-12"></i>
+                </div>
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-black text-slate-800">Your Complete Assessment Summary</h2>
+                    <p class="text-slate-500 text-sm mt-1" id="results-exam-title">Economics Mock Examination</p>
+                </div>
+                
+                <!-- Big Score Showcase -->
+                <div class="bg-slate-50 max-w-sm mx-auto p-6 rounded-2xl border border-slate-100">
+                    <div class="text-sm font-bold text-slate-400 uppercase tracking-widest">Aggregate Marks Earned</div>
+                    <div class="text-5xl font-black text-blue-600 my-2 tabular-nums" id="result-score-marks">000 / 250</div>
+                    <div class="text-xs text-slate-500 font-semibold flex items-center justify-center gap-1.5">
+                        <i data-lucide="badge-check" class="w-4 h-4 text-emerald-500"></i>
+                        Target Accuracy: <span id="accuracy-percentage">0%</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Itemized Metric Grid -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm text-center">
+                    <div class="text-xs font-bold text-slate-400 uppercase tracking-wider">Correct Attempts</div>
+                    <div class="text-2xl font-extrabold text-emerald-600 mt-1" id="stat-correct">0</div>
+                    <div class="text-[10px] font-medium text-slate-400 mt-1">+5 Marks Each</div>
+                </div>
+                <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm text-center">
+                    <div class="text-xs font-bold text-slate-400 uppercase tracking-wider">Incorrect Attempts</div>
+                    <div class="text-2xl font-extrabold text-red-500 mt-1" id="stat-incorrect">0</div>
+                    <div class="text-[10px] font-medium text-slate-400 mt-1">-1 Mark Penalty Each</div>
+                </div>
+                <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm text-center">
+                    <div class="text-xs font-bold text-slate-400 uppercase tracking-wider">Unattempted</div>
+                    <div class="text-2xl font-extrabold text-slate-500 mt-1" id="stat-unattempted">0</div>
+                    <div class="text-[10px] font-medium text-slate-400 mt-1">0 Mark Change</div>
+                </div>
+                <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm text-center">
+                    <div class="text-xs font-bold text-slate-400 uppercase tracking-wider">Total Evaluated</div>
+                    <div class="text-2xl font-extrabold text-indigo-600 mt-1" id="stat-total-attempted">0 / 50</div>
+                    <div class="text-[10px] font-medium text-slate-400 mt-1">Attempt Threshold</div>
+                </div>
+            </div>
+
+            <!-- Full Review Section with Questions, Answers and Explanations -->
+            <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-4">
+                <h3 class="text-lg font-extrabold text-slate-800 flex items-center gap-2">
+                    <i data-lucide="file-text" class="w-5 h-5 text-blue-600"></i>
+                    Question-by-Question Detailed Performance Analysis
+                </h3>
+                <p class="text-xs text-slate-500 leading-relaxed">
+                    Compare your saved selection against correct solutions mapped from the core textbook resources. Review keys carefully before your actual CUET exam.
+                </p>
+                
+                <div id="itemized-analysis-container" class="space-y-4 divide-y divide-slate-100">
+                    <!-- Loaded dynamically via js -->
+                </div>
+            </div>
+
+            <div class="flex justify-center gap-4">
+                <button onclick="backToDashboard()" class="bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 px-8 rounded-xl text-sm transition-all flex items-center gap-2 shadow-md">
+                    <i data-lucide="home" class="w-4 h-4"></i>
+                    Return to Dashboard
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- NTA-STYLE CONFIRMATION SUBMIT DIALOG (MODAL) -->
+    <div id="submit-confirm-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-xl border border-slate-200 max-w-md w-full p-6 space-y-4 shadow-2xl">
+            <div class="flex items-center gap-3 text-red-600 font-bold text-lg border-b border-slate-100 pb-2">
+                <i data-lucide="alert-triangle" class="w-6 h-6 text-amber-500"></i>
+                Confirm Submission
+            </div>
+            <p class="text-sm text-slate-600 leading-relaxed">
+                Are you sure you want to submit your assessment? Once submitted, you cannot change or modify your selected answers.
+            </p>
+            <div class="bg-slate-50 p-3 rounded-lg border border-slate-100 space-y-1.5 text-xs text-slate-600">
+                <div class="flex justify-between">
+                    <span>Total Questions Attempted:</span>
+                    <span class="font-bold text-slate-800" id="modal-answered-count">0</span>
+                </div>
+                <div class="flex justify-between">
+                    <span>Remaining Unattempted:</span>
+                    <span class="font-bold text-slate-800" id="modal-unanswered-count">50</span>
+                </div>
+            </div>
+            <div class="flex items-center justify-end gap-3 pt-2">
+                <button onclick="closeSubmitConfirmModal()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold px-4 py-2 rounded text-sm transition-all">
+                    Back to Test
+                </button>
+                <button onclick="executeTestSubmission()" class="bg-red-600 hover:bg-red-700 text-white font-bold px-5 py-2 rounded text-sm transition-all shadow-md">
+                    Submit Paper
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MOCK TEST DATABASES ==================== -->
+    <script>
+        // High-fidelity structured notes based questions mapped explicitly from source files.
+        const mockTestBank = {
+            eco1: {
+                title: "Economics High-Yield Variant 1 (Micro + Macro + IED)",
+                questions: [
+                    {
+                        q: "Who is designated as the Founding Father of Modern Economics as per historical definitions?",
+                        o: ["Alfred Marshall", "Lionel Robbins", "Adam Smith", "Ragnar Frisch"],
+                        a: 2,
+                        exp: "Adam Smith is known as the Founding Father of Modern Economics (lived 1723-1790), famous for his wealth definition. Alfred Marshall formulated the welfare definition, Lionel Robbins established the scarcity view, and Ragnar Frisch split economics into Micro and Macro."
+                    },
+                    {
+                        q: "When Marginal Opportunity Cost (MOC) is strictly constant, the Production Possibility Frontier (PPF) takes what geometric configuration?",
+                        o: ["Concave curve", "Downward sloping straight line", "Horizontal parallel line", "Convex curve"],
+                        a: 1,
+                        exp: "A constant Marginal Opportunity Cost (MOC) means that to produce each additional unit of one good, the sacrifice of another remains unchanged, yielding a downward-sloping straight-line PPF."
+                    },
+                    {
+                        q: "What does an economy experiencing severe recession display relative to its structural PPF map?",
+                        o: ["A systematic leftward shifting dynamic", "A rightward capacity evolution", "Operations positioned strictly inside the frontier boundary", "No deviation from perfect boundary optimization"],
+                        a: 2,
+                        exp: "A recession indicates underutilization of existing resources. Hence, the economy operates at a point inside the PPF. It does NOT shift the PPF curve leftward, as capacity remains the same; it is simply not fully utilized."
+                    },
+                    {
+                        q: "The Fundamental Psychological Law of Satisfaction is an alternate nomenclature applied directly to which statutory rule?",
+                        o: ["Law of Variable Proportions", "Law of Diminishing Marginal Utility", "Law of Ordinal Dominance", "Law of Supply Flexibilities"],
+                        a: 1,
+                        exp: "The Law of Diminishing Marginal Utility states that as we consume more units of a commodity, the utility derived from each successive unit decreases. This is also called the Fundamental Psychological Law."
+                    },
+                    {
+                        q: "The systematic consumer utility analysis assumes the marginal utility of standard monetary units to be what?",
+                        o: ["Strictly diminishing", "Variable by scale", "Perfectly constant", "Exponentially compounding"],
+                        a: 2,
+                        exp: "To keep the measuring yardstick of satisfaction stable, standard utility theory assumes that the Marginal Utility of Money (MU_m) remains constant."
+                    },
+                    {
+                        q: "When standard perfect market substitutes are evaluated, the Marginal Rate of Substitution (MRS) exhibits what property?",
+                        o: ["Diminishing values", "Constant values", "Increasing returns", "Indeterminate fluctuations"],
+                        a: 1,
+                        exp: "For perfect substitutes, the consumer is willing to trade them at a constant 1:1 (or fixed) ratio, causing the MRS to be perfectly constant and the indifference curve to be a straight line."
+                    },
+                    {
+                        q: "What is the structural alternative designation applied mathematically to the standard market Budget Line?",
+                        o: ["Price Line", "Indifference Vector Matrix", "Marginal Utility Expansion Path", "Isoquant Revenue Frontier"],
+                        a: 0,
+                        exp: "The Budget Line is also known as the Price Line since its slope reflects the price ratio of the two goods (-P_x/P_y)."
+                    },
+                    {
+                        q: "Each unique geometric coordinate tracking along a verified Budget Line reflects which specific attribute?",
+                        o: ["The explicit Marginal Rate of Substitution", "The absolute ratio of prices of two goods", "The total satisfaction parity configuration", "Combinations of two goods that cost exactly the consumer's income"],
+                        a: 3,
+                        exp: "A budget line represents all possible combinations of two goods that a consumer can purchase by spending their entire nominal income on them at current market prices."
+                    },
+                    {
+                        q: "If the current market pricing profile of commodity X increases dramatically, the corresponding Budget Line shifts how?",
+                        o: ["Pivots completely outward symmetrically", "Becomes steeper by pivoting inward around the Y-intercept", "Develops a perfectly parallel expansion shift", "Transforms into a horizontal straight line representation"],
+                        a: 1,
+                        exp: "If the price of X rises, the maximum purchasable quantity of X decreases, causing the budget line to pivot inward along the X-axis (becoming steeper), while the Y-axis intercept remains unchanged."
+                    },
+                    {
+                        q: "What functional outcome occurs in consumer behavior analysis if tracking reveals MRS_xy > P_x/P_y?",
+                        o: ["The consumer terminates consumption of X completely", "The consumer scales down purchases of X to balance utility", "The consumer increases consumption of X systematically until parity is established", "The budget constraint line contracts automatically"],
+                        a: 2,
+                        exp: "When MRS_xy > P_x/P_y, the consumer values X more than the market price. They will increase consumption of X, causing MRS to diminish until it reaches parity where MRS_xy = P_x/P_y."
+                    },
+                    {
+                        q: "The horizontal summation framework aggregating all unique individual demand paths directly generates which macro metric?",
+                        o: ["The structural production possibility frontier", "The complete aggregate market demand curve", "The supply vector equilibrium profile", "The partial equilibrium baseline index"],
+                        a: 1,
+                        exp: "Market demand is derived by the horizontal summation of the individual demand curves of all consumers in the market."
+                    },
+                    {
+                        q: "When a structural shift occurs exclusively across the market Supply Curve tracking vectors, what happens to price and quantity directions?",
+                        o: ["They advance in perfectly identical parallel vectors", "They establish an unchanging invariant position", "They shift in strictly opposite directions", "They compress down to zero coordinate values"],
+                        a: 2,
+                        exp: "If supply shifts right (increases) with demand remaining constant, price falls while quantity rises. If supply shifts left, price rises while quantity falls. Thus, they shift in strictly opposite directions."
+                    },
+                    {
+                        q: "What mathematical property characterizes the structural price elasticity index tracking variable (Ed)?",
+                        o: ["It tracks as a pure number completely devoid of measurement units", "It tracks strictly in standard consumer currency denominations", "It scales exclusively against physical commodity weight variables", "It mirrors identical parameters of the production cost curve"],
+                        a: 0,
+                        exp: "Price elasticity of demand is a pure dimensionless coefficient, completely unaffected by changes in the units of measurement of prices or quantities."
+                    },
+                    {
+                        q: "Which demand profile pattern holds accurate when evaluating standard luxury commodity options?",
+                        o: ["Elasticity values tracking significantly below 1 (ed < 1)", "Elasticity values tracking strictly above 1 (ed > 1)", "Elasticity tracking perfectly identical to zero coordinate balance", "Elasticity displaying an infinite undefined state"],
+                        a: 1,
+                        exp: "Luxury goods have highly elastic demand (ed > 1) because their consumption can easily be delayed or scaled based on price adjustments, unlike absolute necessities."
+                    },
+                    {
+                        q: "When evaluating structural income effect behaviors, which distinct classification exhibits a positive direction parameter?",
+                        o: ["Giffen Goods", "Inferior Goods", "Normal Goods", "Veblen standard exclusions"],
+                        a: 2,
+                        exp: "Normal goods exhibit a positive income effect, meaning an increase in the consumer's income leads to a rise in their quantity demanded."
+                    },
+                    {
+                        q: "What structural cost categorization accounts for expenditures on fixed assets such as land or corporate production structures?",
+                        o: ["Total Variable Costs", "Total Fixed Costs", "Marginal Incremental Costs", "Explicit Opportunity Penalties"],
+                        a: 1,
+                        exp: "Total Fixed Costs (TFC) are costs that do not vary with output. Examples include rent of land, permanent salaries, and structural depreciation."
+                    },
+                    {
+                        q: "The spatial geometric area tracked explicitly under a structural Marginal Cost (MC) plotting path reflects which metric?",
+                        o: ["Total Cost metrics", "Total Fixed Cost calculations", "Total Variable Cost value aggregations", "Average Cost parameter paths"],
+                        a: 2,
+                        exp: "The summation of marginal costs corresponding to each level of output yields the Total Variable Cost (TVC). Geometrically, TVC is the area under the MC curve."
+                    },
+                    {
+                        q: "Why do structural Average Cost (AC) and Average Variable Cost (AVC) plotting vectors never achieve contact intersection?",
+                        o: ["Their mathematical difference (AFC) can never decay to zero", "Marginal Cost forces them apart over scale", "Total Fixed Cost scales out infinitely to disrupt models", "The production function prevents geometric convergence"],
+                        a: 0,
+                        exp: "The vertical distance between AC and AVC is equal to Average Fixed Cost (AFC). Since TFC is a positive constant, AFC decreases but can never become zero, meaning AC and AVC curves can never intersect."
+                    },
+                    {
+                        q: "In perfect competition market frameworks, what structural identity represents the price relationship matrix?",
+                        o: ["AR > MR = Price", "AR = MR = Price", "AR = Price but MR tracks below it", "MR = Price but AR tracks above it"],
+                        a: 1,
+                        exp: "In perfect competition, because the firm is a price taker, AR = MR = Price. The demand curve is horizontal and perfectly elastic."
+                    },
+                    {
+                        q: "The critical structural Point of Inflexion tracked across active production functions defines what specific benchmark state?",
+                        o: ["Average Product achieves maximum height tracking", "Total Product transitions to a zero coordinate performance", "Marginal Product achieves its absolute maximum peak", "Total Variable Cost converges with Total Fixed Asset values"],
+                        a: 2,
+                        exp: "The Point of Inflexion occurs on the Total Product curve where it transitions from increasing at an increasing rate to increasing at a decreasing rate. This is the exact coordinate where Marginal Product (MP) peaks."
+                    },
+                    {
+                        q: "If a standard production tracking matrix showcases parameter values where α + β = 1, what returns apply?",
+                        o: ["Increasing Returns to Scale (IRS)", "Constant Returns to Scale (CRS)", "Diminishing Returns to Factor allocations", "Variable Proportional Scale anomalies"],
+                        a: 1,
+                        exp: "In a production function, if the sum of exponent powers equals 1 (α + β = 1), it represents Constant Returns to Scale (CRS). If > 1, it is IRS; if < 1, it is DRS."
+                    },
+                    {
+                        q: "At the defined standard Break-Even Point (BEP) coordinate, what is the absolute economic profit derived by the firm?",
+                        o: ["Supernormal profit margins apply", "Calculated as zero economic profit", "Calculated as negative revenue losses", "Identical to Total Variable Cost calculations"],
+                        a: 1,
+                        exp: "The Break-Even Point (BEP) is defined as the level of output where TR = TC, meaning Average Revenue (AR) = Average Cost (AC). At this point, economic profits are exactly zero (the firm earns normal profits)."
+                    },
+                    {
+                        q: "The operational Shut-Down point criterion governing competitive corporate survival dictates that execution proceeds as long as:",
+                        o: ["TR equals or exceeds TC parameters", "TR equals or exceeds TVC metrics", "AR exactly equals zero parameters", "Total Revenue surpasses Total Fixed Cost allocations"],
+                        a: 1,
+                        exp: "A firm will continue to operate in the short run even if it incurs losses, as long as it can cover its variable costs. Thus, the Shut-Down Point is TR = TVC (or AR = AVC)."
+                    },
+                    {
+                        q: "The structural demand mapping vector for standard corporate labor resources is downward sloping due to which foundational rule?",
+                        o: ["The Law of Variable Market Supply scales", "The operation of Diminishing Marginal Product mechanics", "The expansion of structural opportunity cost fields", "The structural compression of factor pricing profiles"],
+                        a: 1,
+                        exp: "A firm's demand for labor depends on the value of marginal product. Because of the Law of Diminishing Marginal Returns, the Marginal Product of Labor falls as more units are hired, causing the labor demand curve to slope downward."
+                    },
+                    {
+                        q: "A specific structural assessment tracking state where Aggregate Demand exceeds Aggregate Supply (AD > AS) forces what market adjustments?",
+                        o: ["Corporate inventories drop cleanly without subsequent rebound", "Inventories spike upward violently across tracking sectors", "Prices collapse to zero base states instantaneously", "Corporate entities freeze production mechanisms completely"],
+                        a: 0,
+                        exp: "If AD > AS, consumers buy more than what is currently being produced, causing corporate inventories to drop below desired levels. This forces firms to expand production."
+                    },
+                    {
+                        q: "The strategic intervention executed by a structural monetary authority to preserve stable internal money supplies against external exchange shocks is known as what?",
+                        o: ["Credit creation rationing matrix", "Market Sterilisation mechanics", "Derivative deposit manipulation matrix", "Open-market security liquidation schedules"],
+                        a: 1,
+                        exp: "Sterilisation is the action by a central bank (like RBI) to keep the money supply unaffected by foreign exchange inflows/outflows, usually via offsetting open market operations."
+                    },
+                    {
+                        q: "When computing structural National Income metrics, which tracking category is included in active computations?",
+                        o: ["Interest on personal consumption loans executed by domestic households", "Interest on commercial capital loans executed by active businesses", "Transfer allowances processed by administrative governance blocks", "Internal domestic household labor value estimates"],
+                        a: 1,
+                        exp: "Interest paid by commercial enterprises on capital loans is counted in national income as it represents payments for factor services used in production. Personal consumption interest and transfer payments are excluded."
+                    },
+                    {
+                        q: "The analytical GDP Deflator structural metric is distinct from general indexes because it strictly excludes what?",
+                        o: ["Services produced inside domestic geographic parameters", "The market pricing variables of imported goods", "Agricultural performance evaluation metrics", "Corporate asset depreciation baseline parameters"],
+                        a: 1,
+                        exp: "The GDP Deflator measures inflation of all domestically produced goods and services. It excludes imported goods completely, unlike the Consumer Price Index (CPI)."
+                    },
+                    {
+                        q: "What constant value signature is tracked for the Balanced Budget Multiplier under standard Keynesian macroeconomic models?",
+                        o: ["Tracks cleanly at zero values", "Varies entirely by marginal propensity choices", "Tracks constantly at 1 always", "Equals the inverse parameter of the marginal tax scheme"],
+                        a: 2,
+                        exp: "The Balanced Budget Multiplier is always equal to 1. An equal increase in government spending and taxes will increase aggregate demand by exactly the same amount."
+                    },
+                    {
+                        q: "What constitutional article mandates and governs the presentation of the Annual Financial Statement (Budget) in India?",
+                        o: ["Article 246A", "Article 112", "Article 360", "Article 14"],
+                        a: 1,
+                        exp: "According to Article 112 of the Constitution of India, the Government must present the Annual Financial Statement (commonly known as the Union Budget) before Parliament each financial year."
+                    },
+                    {
+                        q: "What component represents the largest single structural segment of non-plan revenue expenditure calculations in India?",
+                        o: ["Agricultural development subsidy allocations", "Defense infrastructure modernization payouts", "Interest payments on accumulated debt obligations", "Administrative salary outlays across federal blocks"],
+                        a: 2,
+                        exp: "Interest payments on outstanding national liabilities represent the single largest component of non-plan revenue expenditure in India's Union Budget."
+                    },
+                    {
+                        q: "The historical administrative framework that triggered long-term economic stagnation in Indian agriculture before independence was:",
+                        o: ["The Zamindari Land Settlement System", "The Ryotwari operational tax matrix", "The Mahalwari regional assessment protocols", "The cash crop rotation command scheme"],
+                        a: 0,
+                        exp: "Under the British colonial administration, the Land Settlement System, specifically the Zamindari system, led to massive agricultural stagnation and exploitation of farmers."
+                    },
+                    {
+                        q: "The specialized development initiative known as the PM Gramoday Yojana falls structurally under which core developmental planning pillar?",
+                        o: ["Industrial sector baseline enhancement structures", "Minimum basic amenities provision framework", "Export sector technological integration schemas", "Financial sector restructuring initiatives"],
+                        a: 1,
+                        exp: "Launched in 2000, PMGY aims to provide critical basic amenities in rural areas (including primary education, health, drinking water, housing, and roads) to lift living standards."
+                    },
+                    {
+                        q: "The historic structural Liberalised Exchange Rate Management System (LERMS) was rolled out in India in which year?",
+                        o: ["1991", "1992", "1993", "1994"],
+                        a: 1,
+                        exp: "LERMS was introduced in March 1992 by the RBI, serving as an evolutionary step toward a floating market system by creating a dual exchange rate mechanism."
+                    },
+                    {
+                        q: "India formally committed to and accepted the rigorous structural obligations of Article VIII of the IMF in which year?",
+                        o: ["1991", "1992", "1993", "1994"],
+                        a: 3,
+                        exp: "India established current account convertibility and accepted the obligations of Article VIII of the IMF in August 1994."
+                    },
+                    {
+                        q: "Which state type is traditionally advised to operate a calculated Deficit Budget framework to catalyze production potential?",
+                        o: ["Highly mature advanced economic superpowers", "Developing structural economies", "Hyper-inflationary distressed regional zones", "Stagnant post-industrial isolated regions"],
+                        a: 1,
+                        exp: "Deficit budgeting is highly recommended for developing economies to finance large-scale infrastructure investments, boost demand, and catalyze job creation."
+                    },
+                    {
+                        q: "The definitive 101st Constitution Amendment Act introduced which historic tax architecture modification in India?",
+                        o: ["The structural corporate dividend taxation system", "Article 246A governing the Goods and Services Tax (GST)", "The Fiscal Responsibility and Budget Management target maps", "The structural wealth assessment verification codes"],
+                        a: 1,
+                        exp: "The 101st Amendment Act, 2016, amended the Constitution to introduce Article 246A, which enables Parliament and State Legislatures to legislate and levy the Goods and Services Tax (GST)."
+                    },
+                    {
+                        q: "What exact historical timeline tracks the systemic execution and duration of the golden standard currency era?",
+                        o: ["1944 to 1971 parameters", "1870 to 1914 parameters", "1914 to 1944 parameters", "1971 to present day float records"],
+                        a: 1,
+                        exp: "The classic international Gold Standard system flourished from 1870 to 1914, when major world currencies were pegged to fixed quantities of gold."
+                    },
+                    {
+                        q: "How many active structural members compose the statutory Monetary Policy Committee (MPC) framework in India?",
+                        o: ["4 members", "5 members", "6 members", "8 members"],
+                        a: 2,
+                        exp: "The Monetary Policy Committee (MPC) of India is a 6-member statutory committee, consisting of three internal members from the RBI and three external members appointed by the Government."
+                    },
+                    {
+                        q: "The N.K. Singh Committee amendments (2018) to the statutory FRBMA specified what target Debt-to-GDP ratio by 2025?",
+                        o: ["A target cap at 30% values", "A target cap at 40% values", "A target cap at 50% values", "A target cap at 60% values"],
+                        a: 1,
+                        exp: "The 2018 amendment recommended by the N.K. Singh committee targeted a debt-to-GDP ratio of 40% for the Central Government (and 60% combined for Center + States) by 2025."
+                    },
+                    {
+                        q: "What structural classification maps Money Demand accurately as an economic variable?",
+                        o: ["A highly fluid Flow Variable", "A static structural Stock Variable", "An undefined dynamic parameter", "A purely qualitative nominal metric"],
+                        a: 1,
+                        exp: "Money demand is a stock variable as it represents the total quantity of money that individuals hold at a specific point in time."
+                    },
+                    {
+                        q: "If the current tracking metrics state that MPC = 2MPS, what is the exact mathematical value of MPS in this economy?",
+                        o: ["1/2 values", "1/3 values", "2/3 values", "1/4 values"],
+                        a: 1,
+                        exp: "Since MPC + MPS = 1, substituting MPC = 2MPS gives 2MPS + MPS = 1, or 3MPS = 1. Therefore, MPS = 1/3."
+                    },
+                    {
+                        q: "A specialized corporate entity transitions into a state of structural loss whenever its metrics indicate:",
+                        o: ["TR matches TVC values cleanly", "TR slips below total cost parameters (TR < TC)", "AR matches AC configurations perfectly", "The marginal cost intersects the average variable cost line"],
+                        a: 1,
+                        exp: "A firm experiences economic losses whenever its Total Revenue is less than its Total Cost (TR < TC) or, equivalently, Average Revenue is less than Average Cost (AR < AC)."
+                    },
+                    {
+                        q: "When evaluating structural factor market choices, if VMP_L tracks above the current wage rate (VMP_L > w), the firm should:",
+                        o: ["Terminate labor employment models immediately", "Hire additional units of labor to expand profit optimization", "Reduce production scales to avoid capital asset decay", "Implement wage compression across current worker blocks"],
+                        a: 1,
+                        exp: "If the Value of Marginal Product of Labor (VMP_L) exceeds the wage rate (w), hiring an extra worker brings in more revenue than cost. The firm will increase profits by hiring more labor."
+                    },
+                    {
+                        q: "The structural baseline metric that serves as the single core determinant tracking long-term human welfare enhancements is:",
+                        o: ["A surge in nominal monetary tracking indexes", "A real expansion of national income parameters (Real NI)", "An expansion of total structural paper currency volumes", "An increase in total aggregate domestic import expenditures"],
+                        a: 1,
+                        exp: "The growth of Real National Income (Real NI), adjusted for price changes, indicates an expansion in the actual volume of goods and services available, serving as a key measure of welfare growth."
+                    },
+                    {
+                        q: "Which structural market configuration features a horizontal straight line demand curve parallel to the output axis?",
+                        o: ["Monopoly structures", "Monopolistic Competition models", "Perfect Competition frameworks", "Oligopoly coordination blocks"],
+                        a: 2,
+                        exp: "Under Perfect Competition, because the individual firm is a price taker, it can sell any amount at the prevailing market price. Its demand curve is horizontal and perfectly elastic."
+                    },
+                    {
+                        q: "The historic Bretton Woods currency alignment scheme operated across which chronological block?",
+                        o: ["1870–1914", "1944–1971", "1914–1944", "1999–2026"],
+                        a: 1,
+                        exp: "The Bretton Woods System operated from 1944 until 1971, based on fixed exchange rates pegged to the US dollar, which was backed by gold at $35 per ounce."
+                    },
+                    {
+                        q: "The historical operational introduction of the European Monetary Union occurred in which timeline node?",
+                        o: ["July 1991", "January 1999", "July 2017", "August 2003"],
+                        a: 1,
+                        exp: "The European Monetary Union (EMU) launched the Euro as an official accounting currency on January 1, 1999."
+                    },
+                    {
+                        q: "When evaluating agricultural input factors under NCERT criteria, seeds and fertilizers handled by farmers are classified as:",
+                        o: ["Final Consumer Assets", "Intermediate consumption items", "Capital investment tools", "Fixed asset entries"],
+                        a: 1,
+                        exp: "Seeds and fertilizers are completely used up during the production process in a single agricultural year, so they are classified as intermediate goods."
+                    },
+                    {
+                        q: "What absolute numerical parameter does the structural Expenditure Multiplier record if an economy displays an MPS value of 0.25?",
+                        o: ["A multiplier value of 2", "A multiplier value of 3", "A multiplier value of 4", "A multiplier value of 5"],
+                        a: 2,
+                        exp: "The multiplier formula is K = 1 / MPS. Substituting MPS = 0.25 gives K = 1 / 0.25 = 4."
+                    }
+                ]
+            },
+            eco2: {
+                title: "Economics High-Yield Variant 2 (Micro + Macro + IED)",
+                questions: [
+                    {
+                        q: "Who authored the historic 'Scarcity' architecture definition of economic science?",
+                        o: ["Adam Smith", "Alfred Marshall", "Prof. Sener", "Lionel Robbins"],
+                        a: 3,
+                        exp: "Lionel Robbins proposed the scarcity definition in 1932: 'Economics is the science which studies human behavior as a relationship between ends and scarce means which have alternative uses.'"
+                    },
+                    {
+                        q: "The conceptual division splitting economic science into dedicated Micro and Macro segments was introduced by:",
+                        o: ["John Maynard Keynes", "Ragnar Frisch", "Alfred Marshall", "Adam Smith"],
+                        a: 1,
+                        exp: "Ragnar Frisch (the Norwegian economist) coined and divided the discipline into 'Microeconomics' and 'Macroeconomics' in 1933."
+                    },
+                    {
+                        q: "The strategic national framework 'Fit India Movement' yields what structural impact on a country's baseline PPF?",
+                        o: ["An inward structural contraction of potential", "A direct rightward expansion shift of the PPF frontier", "Operational movement downward along the existing line", "No impact on baseline potential metrics"],
+                        a: 1,
+                        exp: "Health and fitness campaigns improve the efficiency and quality of the national labor force. This expands the production capacity, shifting the PPF rightward."
+                    },
+                    {
+                        q: "The structural Law of Diminishing Marginal Utility applies exclusively within which operational time boundary?",
+                        o: ["The extended secular long run only", "The standard analytical short run only", "Both short and long-run phases equally", "The immediate transaction moment only"],
+                        a: 1,
+                        exp: "Like most basic consumer demand behaviors, it is analyzed within a standard short-run framework where tastes, habits, and preferences are assumed constant."
+                    },
+                    {
+                        q: "What structural reality governs the tracking path of Average Product (AP) across production timelines?",
+                        o: ["It drops into negative territory when returns diminish", "It can never be negative because Total Product remains non-negative", "It tracks identically with fixed cost variations", "It mirrors the behavior of the market price index"],
+                        a: 1,
+                        exp: "Since Total Product (TP) can never be negative, and labor units (L) are positive, Average Product (AP = TP/L) must always remain positive."
+                    },
+                    {
+                        q: "The absolute geometric tracking slope of the standard Budget Line is precisely calculated as:",
+                        o: ["-P_1 / P_2 (The explicit Price Ratio mapping vector)", "MRS_xy tracking balances", "The marginal rate of technical transformation", "The utility maximization derivative matrix"],
+                        a: 0,
+                        exp: "The slope of the budget line is given by the negative of the price ratio of the two commodities, i.e., -P_1/P_2."
+                    },
+                    {
+                        q: "What alternative nomenclature is assigned structurally to the standard economic Budget Line mapping vector?",
+                        o: ["Indifference Map Expansion Vector", "Consumption Possibility Line", "Production Option Boundary", "Marginal Revenue Product Interface"],
+                        a: 1,
+                        exp: "The budget line is also called the Consumption Possibility Line because it shows all the maximum combinations of goods the consumer is capable of buying."
+                    },
+                    {
+                        q: "If the market pricing setup for commodity X experiences a decline, the active Budget Line shifts how?",
+                        o: ["Pivots inward making the curve steeper", "Transforms into a flatter geometric orientation via outward pivot along the X-axis", "Collapses down to zero coordinate values completely", "Shifts in a perfectly parallel inward contraction vector"],
+                        a: 1,
+                        exp: "When the price of X falls, the consumer can buy more of X, making the budget line pivot outward along the X-axis, which reduces its slope (makes it flatter)."
+                    },
+                    {
+                        q: "The descriptive study tracking how real economic mechanisms execute operational functions without moral value sizing is:",
+                        o: ["Normative Economics", "Positive Economics", "Welfare Optimization Models", "Analytical Preference Ordering"],
+                        a: 1,
+                        exp: "Positive economics deals with 'what is'—objective facts and mechanical relationships, completely free of ethical judgments or normative statements of 'what ought to be.'"
+                    },
+                    {
+                        q: "Which 20th-century national framework serves as the closest historical structural archetype of a Centrally Planned Economy?",
+                        o: ["The United States of America", "The United Kingdom administrative block", "The twentieth-century state framework of China", "Post-reform modern India"],
+                        a: 2,
+                        exp: "During the 20th century, China operated as the closest structural example of a centrally planned, command economy where the state dictated resources."
+                    },
+                    {
+                        q: "What functional price-quantity movement dynamic occurs across market structures whenever a shift originates in the Demand Curve?",
+                        o: ["Directions of change in price and quantity track as perfectly opposite", "Directions of change in price and quantity track as identical", "Price locks into an unalterable static parameter tracking", "Quantity falls to zero while pricing escalates infinitely"],
+                        a: 1,
+                        exp: "If demand shifts right, both equilibrium price and quantity increase. If demand shifts left, both decrease. Thus, price and quantity move in identical directions."
+                    },
+                    {
+                        q: "When tracking structural demand profiles for foundational pulses or essential crops with close substitutes, demand is:",
+                        o: ["Highly Inelastic due to dietary essential profiles", "More Elastic due to the systemic availability of close alternative variants", "Perfectly uniform at a fixed zero coordinate tracking value", "Completely independent of market pricing realities"],
+                        a: 1,
+                        exp: "Even for basic foodstuffs, if there are multiple close alternative variants or substitutes, the demand for a specific brand or type becomes highly elastic."
+                    },
+                    {
+                        q: "Which specific commodity class features a strongly negative income effect generating an upward-sloping demand curve?",
+                        o: ["Standard Normal Asset options", "Giffen Goods", "Veblen status options", "Basic Inferior staples without substitutes"],
+                        a: 1,
+                        exp: "Giffen goods are highly inferior goods with a strong negative income effect that overpowers the substitution effect, resulting in an upward-sloping demand curve."
+                    },
+                    {
+                        q: "The dynamic functional equation tracking Cost parameters against total production volume states is known as a:",
+                        o: ["Production maximization vector", "Cost Function tracking layout", "Explicit accounting framework spreadsheet", "Marginal allocation model index"],
+                        a: 1,
+                        exp: "The Cost Function expresses the mathematical relation between cost of production and the quantity of output produced: C = f(Q)."
+                    },
+                    {
+                        q: "What metric is derived by calculating the mathematical summation of all active incremental Marginal Cost points (ΣMC)?",
+                        o: ["The Total Cost (TC) profile value", "The Total Fixed Cost (TFC) parameter value", "The Total Variable Cost (TVC) profile value", "The active Average Variable Cost metric"],
+                        a: 2,
+                        exp: "Marginal Cost is the addition to variable cost. Thus, summing all MC values up to a certain point yields the Total Variable Cost (ΣMC = TVC)."
+                    },
+                    {
+                        q: "In the long-run structural planning phase of a corporate entity, what happens to tracking parameters for Fixed Costs?",
+                        o: ["They expand exponentially by scale factors", "They drop to zero because all cost variables transform into variable assets", "They remain completely locked matching short-run baselines", "They decouple entirely from production function metrics"],
+                        a: 1,
+                        exp: "In the long run, there are no fixed inputs or fixed costs. All costs are variable because the firm can scale or adjust all of its production factors."
+                    },
+                    {
+                        q: "Normal Corporate Profits earned by entrepreneurs are accounted for structurally as an internal element of which calculation?",
+                        o: ["The Total Cost (TC) framework of the firm", "The supernormal revenue bonus allocation spreadsheet", "The explicit short-run variable ledger parameters", "The external economic subsidy balancing ledger"],
+                        a: 0,
+                        exp: "Normal profit is considered the minimum return necessary to keep entrepreneurial resources in the industry, and is therefore classified as part of Total Cost (TC)."
+                    },
+                    {
+                        q: "What geometric relationship tracks between the structural Marginal Cost curve and the variable factor's Marginal Product?",
+                        o: ["They advance in perfect synchronized upward locks", "They are strictly inversely related across production phases", "They operate completely independent of each other's metrics", "They converge exclusively at zero baseline locations"],
+                        a: 1,
+                        exp: "Marginal Cost (MC) and Marginal Product (MP) are inversely related. When MP rises, MC falls; when MP reaches its peak, MC is at its minimum; and when MP falls, MC rises."
+                    },
+                    {
+                        q: "The calculation framework tracking explicit corporate Average Revenue (AR) shows that it matches what value across all market forms?",
+                        o: ["Matches Marginal Revenue consistently", "Matches the unit Market Price profile exactly", "Equals Total Revenue minus fixed cost distributions", "Corresponds cleanly to zero values at structural equilibrium"],
+                        a: 1,
+                        exp: "Average Revenue (AR = TR/Q) always equals the unit market price (P) since TR = P × Q. Therefore, AR = P is true across all market structures."
+                    },
+                    {
+                        q: "In very short-run analytical production functions, what status applies to active structural input factors?",
+                        o: ["All input factors operate as completely fluid variable assets", "All input factors are strictly locked as fixed inputs", "Only labor resources transform into variable parameters", "Capital assets decay down to zero capacity values"],
+                        a: 1,
+                        exp: "In the very short run (market period), supply is fixed, and all inputs are locked in as fixed because there is insufficient time to adjust any factors."
+                    },
+                    {
+                        q: "The structural state of Normal Profit is mathematically realized by a corporate entity at the exact moment when:",
+                        o: ["TR surpasses TC by significant margins", "TR matches TC perfectly, meaning AR = AC", "TR matches TVC while TFC remains uncovered", "Economic profit achieves a highly positive structural index"],
+                        a: 1,
+                        exp: "Normal profits are earned when Total Revenue equals Total Cost (TR = TC), or equivalently, Average Revenue equals Average Cost (AR = AC)."
+                    },
+                    {
+                        q: "The specific calculation tracking Economic Profit isolates total revenues against which explicit cost layers?",
+                        o: ["Explicit production ledger costs only", "TR minus Explicit Costs and Implicit Costs combined", "Total Variable Costs exclusively without alternative considerations", "Gross accounting margins minus depreciation allowances"],
+                        a: 1,
+                        exp: "Economic Profit is calculated as Total Revenue minus both explicit (out-of-pocket accounting) and implicit (opportunity) costs."
+                    },
+                    {
+                        q: "What is the structural operational designation applied to the standard Aggregate Supply curve under Keynesian models?",
+                        o: ["The Critical Point Area Vector", "The 45-degree Line", "The consumption constraint margin", "The autonomous multiplier tracking path"],
+                        a: 1,
+                        exp: "Under Keynesian theory, the Aggregate Supply curve is represented by the 45-degree line from the origin, since output always equals national income."
+                    },
+                    {
+                        q: "Commercial banking networks systematically generate money supply inside economies exclusively via:",
+                        o: ["The printing and deployment of fiat currency assets", "The programmatic expansion of Credit / Demand Deposits", "The liquidation of federal treasury security inventories", "The direct underwriting of corporate equity shares"],
+                        a: 1,
+                        exp: "Commercial banks create money in the economy through credit creation (expanding demand deposits via loans), based on fractional reserve requirements."
+                    },
+                    {
+                        q: "Secondary deposits programmatically generated by commercial banking systems through credit lending are also called:",
+                        o: ["Primitive Deposits", "Derivative Deposits", "Sterilized Treasury Assets", "Autonomous Monetary Allocations"],
+                        a: 1,
+                        exp: "Deposits created by banks in favor of borrowers are called derivative deposits. They form the core of the bank-driven money supply."
+                    },
+                    {
+                        q: "The net demand deposits calculation framework excludes which specific ledger segment from standard money supplies?",
+                        o: ["Deposits held securely by the general public", "Inter-bank deposits held between commercial financial institutions", "Savings account balances logged by rural workers", "Current account balances utilized by local small businesses"],
+                        a: 1,
+                        exp: "Inter-bank deposits (deposits that one bank holds with another) are excluded from the money supply to avoid double counting."
+                    },
+                    {
+                        q: "The programmatic state document tracking national policy targets and federal financial maps under Article 112 is titled the:",
+                        o: ["Finance Bill structure mapping document", "Annual Financial Statement (Budget)", "Monetary Policy Guidelines brief", "Five Year Strategic Planning Manifesto"],
+                        a: 1,
+                        exp: "As mandated by Article 112 of the Constitution, the Union Budget is officially presented to Parliament as the 'Annual Financial Statement.'"
+                    },
+                    {
+                        q: "The legal draft specifying the programmatic imposition, abolition, or modification of national taxes alongside the budget is the:",
+                        o: ["Appropriation Bill blueprint", "Finance Bill", "Revenue Ledger statutory amendment", "Tax Compliance administrative brief"],
+                        a: 1,
+                        exp: "The Finance Bill is introduced concurrently with the budget, containing the tax proposals of the government for the upcoming financial year."
+                    },
+                    {
+                        q: "When evaluating structural macroeconomic states, if tracking reveals that Factor Cost is greater than Market Price (FC > MP), what is the underlying condition?",
+                        o: ["Indirect Tax matches subsidy entries cleanly", "Subsidy allocations exceed corporate Indirect Taxes (Subsidy > IT)", "Depreciation has completely outpaced corporate asset expansion", "The balanced budget multiplier has experienced structural decay"],
+                        a: 1,
+                        exp: "Since Market Price = Factor Cost + Net Indirect Taxes (where NIT = Indirect Taxes - Subsidies), FC can only exceed MP if Net Indirect Taxes is negative, which means Subsidies > Indirect Taxes."
+                    },
+                    {
+                        q: "The operational roll-out and activation timeline for the historic Goods and Services Tax (GST) in India was:",
+                        o: ["1 April 2016", "1 July 2017", "30 June 2015", "1 January 2018"],
+                        a: 1,
+                        exp: "The Goods and Services Tax (GST) was officially implemented and launched in India on July 1, 2017 (following the midnight session of June 30)."
+                    },
+                    {
+                        q: "The strategic master setup mapping the historic transition to a flexible exchange rate regime in India occurred in:",
+                        o: ["1991", "1992", "1993", "1994"],
+                        a: 2,
+                        exp: "In March 1993, India transitioned to a unified, market-determined exchange rate system, completing the LERMS transitional phase of 1992."
+                    },
+                    {
+                        q: "The safe target benchmark metric for a country's Fiscal Deficit under conservative IMF structural advisory maps is:",
+                        o: ["1% of total GDP parameters", "3% of total GDP parameters", "5% of total GDP parameters", "7% of total GDP parameters"],
+                        a: 1,
+                        exp: "A fiscal deficit target of 3% of GDP is widely considered the international benchmark for fiscal prudence and sustainable macroeconomic management."
+                    },
+                    {
+                        q: "What specific parameter signature tracks the structural value of the economic Balanced Budget Multiplier?",
+                        o: ["Always varies by local marginal saving parameters", "Tracks constantly at 1 always", "Equals zero due to budget balancing neutralizations", "Tracks identical to the autonomous tax rate metric"],
+                        a: 1,
+                        exp: "In a closed economy, the balanced budget multiplier is exactly equal to 1, meaning that equal increases in G and T increase output by that exact amount."
+                    },
+                    {
+                        q: "What specific macro variable status is assigned to the tracking of active market Supply profiles?",
+                        o: ["Static Stock tracking variable", "Dynamic Flow tracking variable", "Purely nominal qualitative record", "Constant structural invariant parameter"],
+                        a: 1,
+                        exp: "Supply (and Demand) are strictly measured over a period of time, making them classic Flow variables, unlike capital assets or money supply."
+                    },
+                    {
+                        q: "Alfred Marshall is historically designated as the undisputed master of which analytical economic framework?",
+                        o: ["General Equilibrium Architecture", "Partial Equilibrium Analysis", "Macroeconomic Aggregation Models", "Scarcity Optimization Mapping"],
+                        a: 1,
+                        exp: "Alfred Marshall is recognized as the master of 'Partial Equilibrium Analysis,' which isolates single market interactions while assuming other markets remain unchanged ('ceteris paribus')."
+                    },
+                    {
+                        q: "When tracking consumer preferences, the system mapping infinite nested Indifference Curves across an evaluation ledger is an:",
+                        o: ["Isoquant Expansion Matrix", "Indifference Map", "Ordinal Utility Constraint Ledger", "Budget Optimization Vector"],
+                        a: 1,
+                        exp: "An Indifference Map is a family of Indifference Curves, each representing a progressive level of satisfaction or utility scale."
+                    },
+                    {
+                        q: "When market monitoring reveals that Aggregate Output is determined explicitly by the level of active AD, it follows the:",
+                        o: ["Say's Law of market clearing dynamics", "Effective Demand Principle", "Liquidity Preference framework model", "Balanced Multiplier expansion track"],
+                        a: 1,
+                        exp: "Keynesian macroeconomic theory states that aggregate output in the short run is determined primarily by the Principle of Effective Demand (Aggregate Demand)."
+                    },
+                    {
+                        q: "The fraction tracking total deposit assets that commercial banking networks are required to keep in reserve storage forms is the:",
+                        o: ["Derivative capital ratio", "Reserve Deposit Ratio", "Inter-bank liquidity balance index", "Sterilization asset quota"],
+                        a: 1,
+                        exp: "The Reserve Deposit Ratio (consisting of LRR, CRR, and SLR) dictates the proportion of total deposits that banks must legally hold in liquid reserves."
+                    },
+                    {
+                        q: "The historic structural introduction of the Euro currency framework within the European Monetary Union occurred in:",
+                        o: ["July 1991", "January 1999", "July 2017", "August 2005"],
+                        a: 1,
+                        exp: "The European Monetary Union officially established the Euro on January 1, 1999, as an electronic accounting and financial transaction currency."
+                    },
+                    {
+                        q: "The gold standard tracking system for international monetary balances historical parameters spanned across:",
+                        o: ["1944–1971", "1870–1914", "1914–1944", "1999–2015"],
+                        a: 1,
+                        exp: "The classical international gold standard period operated globally from 1870 until the outbreak of World War I in 1914."
+                    },
+                    {
+                        q: "What happens to the geometric tracking slope of an active demand curve if tracking calculates a value metric where ΔQ/ΔP = -b?",
+                        o: ["The slope shifts into a positive vertical plotting vector", "The slope maps cleanly as a downward sloping linear vector", "The slope achieves a perfectly horizontal parallel format", "The slope parameters decay into a completely infinite format"],
+                        a: 1,
+                        exp: "The demand equation Q = a - bP exhibits a constant negative slope (-b), indicating a downward-sloping linear demand vector."
+                    },
+                    {
+                        q: "The macro value recording total subsidy layouts across India during the 2014-15 tracking window calculated to:",
+                        o: ["1.05% of national GDP", "2.02% of national GDP", "3.50% of national GDP", "5.10% of national GDP"],
+                        a: 1,
+                        exp: "In the fiscal year 2014-15, the government expenditure on food, fertilizer, and petroleum subsidies in India equaled exactly 2.02% of the national GDP."
+                    },
+                    {
+                        q: "The consumer preference axiom stating that a consumer strictly favors configurations containing higher quantities of at least one asset is:",
+                        o: ["Diminishing baseline satisfaction choice", "Monotonicity Preference layout", "Cardinal optimization index routing", "Ordinal ranking substitution baseline"],
+                        a: 1,
+                        exp: "Monotonic Preferences assume that a consumer always prefers a bundle that contains more of at least one good and no less of other goods (more is better)."
+                    },
+                    {
+                        q: "The structural cost variable that displays an absolute expansion tracking path whenever production metrics increase is:",
+                        o: ["Total Fixed Costs entries", "Variable Cost parameters", "Sunk regulatory registration expenses", "The horizontal average cost minimum vector"],
+                        a: 1,
+                        exp: "Variable costs change directly with the volume of output. As production rises, expenditure on raw materials, hourly labor, and power increases correspondingly."
+                    },
+                    {
+                        q: "The specialized calculation profile mapping Value of Marginal Product of Labor states is mathematically:",
+                        o: ["VMP_L = Cost / Labor units", "VMP_L = Market Price × Marginal Product of Labor", "VMP_L = Average Revenue / Wage rate metrics", "VMP_L = Total Revenue / Variable worker density"],
+                        a: 1,
+                        exp: "The Value of Marginal Product of Labor (VMP_L) is found by multiplying the physical Marginal Product (MP_L) of the worker by the unit market price (P)."
+                    },
+                    {
+                        q: "If macro monitoring reveals that a structural change in C-bar (autonomous consumption) has occurred, what direct adjustment takes place in the AD map?",
+                        o: ["The AD tracking line changes its absolute geometric slope parameters", "The AD tracking line shifts cleanly up or down in a parallel format", "The AD tracking line collapses to zero values instantly", "The reference guide line experiences an inward distortion twist"],
+                        a: 1,
+                        exp: "Autonomous consumption (C-bar) is the intercept of the consumption function. A change in C-bar shifts the entire Consumption and Aggregate Demand curves parallelly upward or downward."
+                    },
+                    {
+                        q: "The historic planning commission task groups and study groups focused on identifying poor segments in India formalized in:",
+                        o: ["1991", "2005", "2017", "1962"],
+                        a: 3,
+                        exp: "The Planning Commission of India established its first landmark Study Group on Poverty Line identification in 1962 to set minimum consumption standards."
+                    },
+                    {
+                        q: "What specific parameter tracks as the lower absolute baseline boundary governing the market pricing choices for any item?",
+                        o: ["The consumer's scale of preferences", "The absolute Product Cost floor layer", "The structural upper limit of market utility mapping", "The competitor's administrative pricing architecture"],
+                        a: 1,
+                        exp: "The lower boundary of price is determined by the total cost of producing the product. A firm cannot systematically sell below its product cost floor without failing."
+                    },
+                    {
+                        q: "A state framework configuration where government presence in market economic resource allocation is minimal is titled a:",
+                        o: ["Centrally Planned Scheme economy", "Market Economy framework", "Mixed developmental model economy", "Paternalistic control system zone"],
+                        a: 1,
+                        exp: "A pure Market Economy (or capitalist system) is characterized by private ownership and market forces of demand and supply with minimal state intervention (e.g., USA)."
+                    },
+                    {
+                        q: "The mathematical formula tracking structural price elasticity via geometric tracking at any point states:",
+                        o: ["Ed = Slope / (Price × Quantity)", "Ed = -1 / (Slope of Demand Curve) × (P / Q)", "Ed = Total Expenditure / Percentage variance in supply", "Ed = Change in Cost / Change in incremental demand margins"],
+                        a: 1,
+                        exp: "Elasticity at any point can be written as Ed = -(dQ/dP) × (P/Q), which is equivalent to -1/(Slope of Demand Curve) × (P/Q) on a P-Q coordinate plane."
+                    }
+                ]
+            },
+            bst1: {
+                title: "Business Studies High-Yield Variant 1 (Full Syllabus Focus)",
+                questions: [
+                    {
+                        q: "Harold Koontz & O'Donnell defined management as what specialized structure?",
+                        o: ["The process of maximizing corporate equity yields via production control", "The art of getting things done through and with people in formally organised groups", "The systemic eradication of operational workforce variations using time parameters", "The strategic compliance framework governing multi-product corporate structures"],
+                        a: 1,
+                        exp: "Harold Koontz and Heinz Weihrich defined management as 'the art of getting things done through and with people in formally organized groups.'"
+                    },
+                    {
+                        q: "What is the precise operational tracking definition for the concept of 'Efficiency' in core management science?",
+                        o: ["Completing target task actions matching goals regardless of cash outlay", "Completing tasks with minimum cost, time, and resource expenditures", "Sourcing alternative product materials from global open markets", "Executing top-level strategic visions within local retail networks"],
+                        a: 1,
+                        exp: "Efficiency refers to performing tasks correctly with the minimum possible expenditure of resources, raw materials, time, and capital (cost optimization)."
+                    },
+                    {
+                        q: "Management science is classified as less than perfect compared to physical sciences because it applies to:",
+                        o: ["Unstable international currency valuation changes", "The unpredictable metrics of human behavior", "Rapid modifications in automated assembly line technologies", "Varying compliance updates from federal regulatory boards"],
+                        a: 1,
+                        exp: "Management is a social science because its principles are applied to human behavior, which is dynamic, diverse, and unpredictable, unlike the constant nature of physical materials."
+                    },
+                    {
+                        q: "Which level of corporate leadership bears direct accountability for department welfare and operations exclusively?",
+                        o: ["Top Level Governance Board", "Middle Level Management", "Supervisory and Operational First-Line managers", "Shop Floor operational specialists"],
+                        a: 1,
+                        exp: "Middle Level Management is accountable for implementing plans and policies of the top management, and holds direct responsibility for the operations of their respective departments."
+                    },
+                    {
+                        q: "A Plant Superintendent or Department Head belongs to which executive leadership segment?",
+                        o: ["Supervisory First-Line Leadership tier", "Middle Level Management", "Top Level Executive Directive group", "External Consulting Advisor panel"],
+                        a: 1,
+                        exp: "Positions like Department Head, Plant Superintendent, and Divisional Manager are classified as Middle-Level Management."
+                    },
+                    {
+                        q: "Which organizational role is designated as the core pivot around whom the entirety of production execution revolves?",
+                        o: ["The Chief Executive Officer", "The Middle Level Department Chief", "The Foreman", "The Strategic Brand Custodian"],
+                        a: 2,
+                        exp: "The foreman is the direct operational interface on the shop floor. They represent the first-line manager, supervising work directly and converting plans into production."
+                    },
+                    {
+                        q: "The specialized management function concerned simultaneously with both structural ends and operational means is:",
+                        o: ["Organising frameworks", "Planning execution maps", "Staffing matrix choices", "Directing command pathways"],
+                        a: 1,
+                        exp: "Planning is the foundational function that sets objectives (the ends) and details the specific strategies and steps (the means) to achieve them."
+                    },
+                    {
+                        q: "What core organizational outcome is achieved through the systematic application of structural Organising frameworks?",
+                        o: ["Prescribes appropriate behavioral paths for corporate workers", "Brings order out of chaos, removes operational conflicts, and builds teamwork suitability", "Drives the generation of sales forecasting parameters", "Determines precise rest period counts across operational shift schedules"],
+                        a: 1,
+                        exp: "Organising clarifies relationships, group activities, and resources to bring order out of chaos, remove ambiguities, and build a cohesive operating team."
+                    },
+                    {
+                        q: "The management function described as the most fundamental, critical drive of organizational structure is:",
+                        o: ["Controlling evaluation structures", "Directing action protocols", "Staffing generic structures", "Planning frameworks"],
+                        a: 3,
+                        exp: "Planning is the primary function of management. It precedes and lays the basis for organizing, staffing, directing, and controlling."
+                    },
+                    {
+                        q: "The management function of Directing is defined as an extension of which core administrative principle?",
+                        o: ["Fayol's equity optimization framework", "Taylor's systematic Division of Work principle", "The centralized executive authority command path", "The scalar chain communication matrix"],
+                        a: 1,
+                        exp: "Directing guides and motivates human labor. It relies heavily on Taylor's concepts of dividing specialized operations and guiding task workers down to the fine details."
+                    },
+                    {
+                        q: "What descriptive property separates the operational identity of Planning from the structural role of Controlling?",
+                        o: ["Planning is backward looking while Controlling is forward looking", "Planning tracks as prescriptive while Controlling tracks as evaluative", "Planning focuses entirely on resource sourcing while Controlling sets objectives", "Planning manages human variables while Controlling guides physical machinery assets"],
+                        a: 1,
+                        exp: "Planning sets standards and prescribes targets (prescriptive), while Controlling checks performance against those plans to assess and correct errors (evaluative)."
+                    },
+                    {
+                        q: "What structural dynamic occurs when attempting to deploy corporate coordination across a highly complex Multi-Product company?",
+                        o: ["Functional coordination layouts encounter increased resistance and difficulties", "Divisional alignment schemas become highly erratic and unstable", "The scalar chain communication network drops out completely", "Operational authority vectors inverse from bottom to top formats"],
+                        a: 0,
+                        exp: "In complex multi-product companies, functional departments find it harder to coordinate due to conflicting demands from different product divisions, increasing operational friction."
+                    },
+                    {
+                        q: "F.W. Taylor published his foundational masterwork 'Principles of Scientific Management' in which historical timeline year?",
+                        o: ["1905", "1911", "1917", "1949"],
+                        a: 1,
+                        exp: "F.W. Taylor published his landmark treatise 'Principles of Scientific Management' in the year 1911."
+                    },
+                    {
+                        q: "What core objective led F.W. Taylor to originally join the Bethlehem Steel Company team?",
+                        o: ["To engineer automated blast furnace machinery structures", "To introduce and execute the Piece Rate Wage System models", "To execute corporate liquidation and legal restructuring protocols", "To draft the company's international marketing mix strategy"],
+                        a: 1,
+                        exp: "Taylor worked at Bethlehem Steel to implement scientific efficiency measures, famously focusing on pig-iron handling and designing the Differential Piece Wage System."
+                    },
+                    {
+                        q: "What core principle from scientific management mandates a complete mental revolution across both management and workers?",
+                        o: ["Science, not Rule of Thumb", "Harmony, not Discord", "Cooperation, not Individualism", "Development of Each and Every Worker configuration"],
+                        a: 1,
+                        exp: "F.W. Taylor's principle of 'Harmony, not Discord' calls for a complete 'Mental Revolution' on the part of both management and workers to share productivity gains cooperatively."
+                    },
+                    {
+                        q: "Under Taylor's functional foremanship, which specific foreman tracks accountability for keeping machines and tools ready for use?",
+                        o: ["Route Clerk", "Instruction Card Clerk", "Gang Boss", "Repair Boss"],
+                        a: 2,
+                        exp: "The Gang Boss is responsible for keeping machines, tools, and materials ready for operational workers on the shop floor."
+                    },
+                    {
+                        q: "Who historically discovered the structural principles of the industrial Assembly Line used for the iconic Model-T?",
+                        o: ["Henry Ford", "Henri Fayol", "F.W. Taylor", "Peter Drucker"],
+                        a: 2,
+                        exp: "While Henry Ford successfully commercialized and scaled it for his Model-T, the structural assembly line research and design principles were developed by F.W. Taylor."
+                    },
+                    {
+                        q: "The management methodology known as 'Operations Research' was developed during which history node to optimize material deployment?",
+                        o: ["The Industrial Revolution initial transition phase", "World War II operational deployment timelines", "The late twentieth-century dot-com scaling wave", "The global financial restructuring window of 2008"],
+                        a: 1,
+                        exp: "Operations Research (OR) was developed during World War II to optimize logistics, resource allocations, and strategic material planning for military forces."
+                    },
+                    {
+                        q: "Henri Fayol's legendary administrative textbook 'General & Industrial Management' was first published in English in:",
+                        o: ["1911", "1917", "1943", "1949"],
+                        a: 3,
+                        exp: "Fayol's classic book was published in French in 1916, but its widely studied English translation was released in 1949."
+                    },
+                    {
+                        q: "What disruptive organizational state occurs when an enterprise systematically violates Fayol's core Unity of Command principle?",
+                        o: ["Operations gain sudden localized execution speeds", "Corporate authority vectors enter a state of complete jeopardy", "The product diversification path simplifies automatically", "The division of work parameters become perfectly optimized"],
+                        a: 1,
+                        exp: "Fayol stated that if Unity of Command is violated, authority is undermined, discipline is in jeopardy, order disturbed, and stability threatened."
+                    },
+                    {
+                        q: "Fayol's administrative principle of Discipline explicitly mandates the deployment of what regulatory tool?",
+                        o: ["Immediate termination profiles without exception records", "The highly judicious application of structural penalties", "Complete financial bonus deduction tracking across sectors", "Mandatory trade union integration protocols"],
+                        a: 1,
+                        exp: "Fayol noted that discipline requires good superiors at all levels, clear and fair agreements, and the judicious application of penalties when needed."
+                    },
+                    {
+                        q: "What foundational difference separates the analytical approaches of F.W. Taylor and Henri Fayol?",
+                        o: ["Taylor utilized a deductive method while Fayol utilized an inductive method", "Taylor utilized an inductive process while Fayol operated via a deductive framework", "Taylor focused on overall administrative maps while Fayol targeted shop floor efficiency", "Taylor anchored on human relations while Fayol drove mathematical data modeling"],
+                        a: 1,
+                        exp: "Taylor's approach was inductive (starting from shop-floor observations up to management), while Fayol's approach was deductive (starting from overall organizational theory down to departments)."
+                    },
+                    {
+                        q: "The Classical Management Theory phase is anchored heavily onto which core human motivational perspective?",
+                        o: ["The Augmented Humanism philosophy blueprint", "The highly rational economic view of worker motivation", "The self-actualization prioritization matrix layer", "The paternalistic styling of workplace environmental spaces"],
+                        a: 1,
+                        exp: "Classical management theory operates on the 'Rational Economic Man' assumption that workers are primarily motivated by financial rewards and security."
+                    },
+                    {
+                        q: "The famous Hawthorne Studies served as the definitive salient catalyst introducing which management theory phase?",
+                        o: ["The Classical Bureaucratic operational model block", "The Neo-Classical Human Relation Approach phase", "The data-driven Six Sigma manufacturing framework", "The behavioral science optimization approach system"],
+                        a: 1,
+                        exp: "The Hawthorne Studies (conducted by Elton Mayo and team in the 1920s-1930s) catalyzed the Human Relations movement, shifting focus to social relationships and human dynamics at work."
+                    },
+                    {
+                        q: "What absolute error rate threshold is permitted under the strict data-driven metrics of a Six Sigma corporate quality framework?",
+                        o: ["Zero deviations allowed across entire operations records", "3 to 4 defect items per million opportunities tracked", "Up to five percent variance from baseline standard values", "Twelve defects per hundred completed product batches"],
+                        a: 1,
+                        exp: "Six Sigma is a highly disciplined quality methodology targeting no more than 3.4 defects per million opportunities (DPMO)."
+                    },
+                    {
+                        q: "The definitive management consultant paper mapping out the structural Hierarchy of Needs was published by Abraham Maslow in:",
+                        o: ["1911", "1917", "1943", "1949"],
+                        a: 2,
+                        exp: "Abraham Maslow published his famous motivation paper 'A Theory of Human Motivation' detailing the hierarchy of needs in 1943."
+                    },
+                    {
+                        q: "Management consultant Stephen Covey asserted a foundational perspective stating that while managers are important, leaders are:",
+                        o: ["Sufficient for standard operational maintenance work", "Vital for achieving lasting organizational success profiles", "Redundant once digital planning systems are active", "Exclusively needed within top-level governance boards"],
+                        a: 1,
+                        exp: "Stephen Covey argued that while management focuses on efficiency and doing things right, leadership is vital for direction and doing the right things to ensure lasting success."
+                    },
+                    {
+                        q: "Who historically introduced the fundamental commercial term 'Entrepreneur' into economics during the 18th century?",
+                        o: ["Adam Smith", "Richard Cantillon", "David McClelland", "Henri Fayol"],
+                        a: 1,
+                        exp: "The French economist Richard Cantillon introduced the term 'Entrepreneur' around 1755, defining them as risk-bearers who buy at certain prices and sell at uncertain prices."
+                    },
+                    {
+                        q: "What specific environmental component is illustrated when the Punjab National Bank absorbs the Oriental Bank of Commerce?",
+                        o: ["Political/Legal regulatory framework adjustment", "Economic Environment structural modification", "Social trend component evolution", "Technological infrastructure update shift"],
+                        a: 1,
+                        exp: "Mergers and consolidation of banking institutions represent structural shifts directly inside the Economic Environment of businesses."
+                    },
+                    {
+                        q: "The highly specialized Information Technology Enabled Services (ITES) data processing framework belongs to which sector layer?",
+                        o: ["The political legal legislative compliance matrix", "The Technological Environment tracking matrix layer", "The global demographic social trend interface", "The core micro competitive asset pool catalog"],
+                        a: 1,
+                        exp: "The ITES framework is classified directly as part of the Technological Environment, which deals with scientific improvements and digital processes."
+                    },
+                    {
+                        q: "Under strict interpretation of the Consumer Protection Act (CPA 2019), non-governmental organizations (NGOs) maintain what status?",
+                        o: ["Operate as direct subordinates under ministerial management briefs", "Possess their own constitution completely free from government interference", "Are legally restricted from processing consumer complaint filings", "Must secure federal clearance before updating internal operational codes"],
+                        a: 1,
+                        exp: "NGOs are non-profit organizations that possess their own constitutions, operating independently of direct government control to protect consumers."
+                    },
+                    {
+                        q: "The acronym 'CUTS' representing the consumer protection entity is physically anchored in which Indian urban center?",
+                        o: ["New Delhi capital district", "Jaipur regional headquarters", "Mumbai financial district", "Bengaluru technology development zone"],
+                        a: 1,
+                        exp: "Consumer Unity & Trust Society (CUTS) is a major Indian consumer advocacy group headquartered in Jaipur, Rajasthan."
+                    },
+                    {
+                        q: "What core corporate objective drives the initiation of a structured Sales Forecast within corporate operations?",
+                        o: ["Directly initializes the deployment of working capital loans", "Serves as the mandatory starting node for corporate Financial Planning", "Determines the precise bonus incentive payout percentages for sales reps", "Triggers immediate changes in the corporate board structure"],
+                        a: 1,
+                        exp: "The preparation of a Sales Forecast is the essential starting point of financial planning, as it estimates future sales from which resource, asset, and investment needs are projected."
+                    },
+                    {
+                        q: "A corporate entity possessing highly stable internal earning streams is structurally positioned to execute what action?",
+                        o: ["Deploy lower dividend distributions to protect reserves", "Declare systematically increased dividend payouts securely", "Transition away from equity funding toward debt leverage", "Liquidate its primary capital market assets immediately"],
+                        a: 1,
+                        exp: "Firms with stable and high earnings are in a strong position to declare higher and regular dividends, as their future cash flows are secure."
+                    },
+                    {
+                        q: "The continuous structural calculation tracking the proportion of debt assets utilized within an enterprise capital map is titled:",
+                        o: ["The current liquidity ratio balance index", "The corporate Financial Leverage configuration", "The explicit asset turnover efficiency rating", "The premium equity dividend stabilization matrix"],
+                        a: 1,
+                        exp: "Financial Leverage (or Gearing) refers to the proportion of debt in the total capital structure of a company, used to boost returns to equity shareholders."
+                    },
+                    {
+                        q: "What rule governs the transactional clearing cycle for existing securities traded across the secondary stock market in India?",
+                        o: ["Settlement must occur within 5 business days of trade date", "Compulsory settlement executed within 2 days of trade date (T+2 basis)", "Instantaneous real-time processing within a 30-minute window", "Flexible settlement tracking windows extending up to 14 days"],
+                        a: 1,
+                        exp: "In India, stock market settlements operate on a strict, computerized T+2 rolling settlement cycle (since April 2003)."
+                    },
+                    {
+                        q: "The Native Share Stock Brokers' Association established which historic financial marketplace asset in the year 1875?",
+                        o: ["The National Stock Exchange network architecture", "The Bombay Stock Exchange (BSE)", "The Securities and Exchange Board of India regulator", "The Discount Finance House of India repository"],
+                        a: 1,
+                        exp: "The Native Share & Stock Brokers' Association was established in Bombay in 1875, later evolving into the Bombay Stock Exchange (BSE)."
+                    },
+                    {
+                        q: "How many target securities are systematically aggregated to compose the core baseline tracking index of the Sensex?",
+                        o: ["15 target items", "30 target items", "50 target items", "100 target items"],
+                        a: 1,
+                        exp: "The BSE SENSEX (Sensitivity Index) is composed of 30 prominent and financially sound companies listed on the Bombay Stock Exchange."
+                    },
+                    {
+                        q: "When tracking active financial market operations, the historic introduction and opening of the NSE Capital market segment occurred in:",
+                        o: ["April 1993", "November 1994", "June 2000", "August 1956"],
+                        a: 1,
+                        exp: "The National Stock Exchange (NSE) commenced operations in its Capital Market segment in November 1994."
+                    },
+                    {
+                        q: "In modern strategic marketing, how is the comprehensive execution of marketing described conceptually?",
+                        o: ["As a basic individual transaction exchange mechanism", "As a highly interactive Social Process", "As an aggressive product liquidation framework exclusively", "As a corporate cost-center function lacking strategic values"],
+                        a: 1,
+                        exp: "Marketing is defined as a social process by which individuals and groups obtain what they need and want through creating, offering, and freely exchanging products of value with others."
+                    },
+                    {
+                        q: "A specific brand component that is easily recognized visually but remains completely unutterable phonetically is titled a:",
+                        o: ["Formal Registered Trademark", "Brand Mark identity asset", "Verbal Component label", "Corporate Grading stamp asset"],
+                        a: 1,
+                        exp: "A Brand Mark is that part of a brand which can be recognized but is not utterable (e.g., Nike's Swoosh, Apple's bitten logo)."
+                    },
+                    {
+                        q: "What functional tracking utility is programmatically created across market assets through the implementation of Warehousing?",
+                        o: ["Place Utility configuration changes", "Time Utility generation value additions", "Form Utility manufacturing transformations", "Possession Utility transaction enhancements"],
+                        a: 1,
+                        exp: "Warehousing creates Time Utility by holding goods from the time of production until they are demanded by consumers, bridging seasonal or market delays."
+                    },
+                    {
+                        q: "What structural reality characterizes the actual risk-taking behavior displayed by successful entrepreneurs?",
+                        o: ["They engage in hyper-extreme unrestricted risk profiles", "They operate strictly with moderate and calculated risk-taking metrics", "They completely eliminate uncertainty parameters via insurance contracts", "They transfer all risk exposures onto government funding bodies"],
+                        a: 1,
+                        exp: "Entrepreneurs are not wild gamblers. They take calculated, moderate, and manageable risks based on careful evaluation of markets and resources."
+                    },
+                    {
+                        q: "The strategic management by exception architecture emphasizes that if an executive tries to control everything, they end up:",
+                        o: ["Optimizing every resource parameter cleanly", "Controlling nothing effectively across the operation", "Achieving rapid top-level promotional advancements", "Developing highly complex multi-product structures"],
+                        a: 1,
+                        exp: "The principle of Control by Exception states that an attempt to control everything results in controlling nothing. Only key deviations must be brought to top management's attention."
+                    },
+                    {
+                        q: "What absolute parameter cap dictates the operational timeline usability limits for corporate Financial Planning maps?",
+                        o: ["Extended views tracking across ten to fifteen years", "Typically formulated to span across 3 to 5 years maximum", "Short-range operational windows restricted to 6 months only", "A century-long strategic roadmap layout plan"],
+                        a: 1,
+                        exp: "Corporate financial planning usually operates within a medium-to-long-term window of 3 to 5 years, aligning capital investment plans with strategic goals."
+                    },
+                    {
+                        q: "The specific management style tracking across Japanese corporate spaces that removes the need for confrontational trade unions is:",
+                        o: ["Laissez-faire style leadership formatting", "Paternalistic style of management coordination", "Autocratic top-down command hierarchy formatting", "Bureaucratic task verification auditing systems"],
+                        a: 1,
+                        exp: "Japanese management relies heavily on a paternalistic approach, where the company takes holistic care of workers, creating a family-like bond that reduces friction."
+                    },
+                    {
+                        q: "What happens to overall asset wealth concentrations across public sector enterprises when a nation implements Demonetisation?",
+                        o: ["Public sector enterprise wealth drops dramatically by half", "No structural effect or change impacts public sector wealth", "Public sector assets experience instant hyper-inflationary doubling", "Public sector assets contract to match private luxury real estate drops"],
+                        a: 1,
+                        exp: "Demonetisation impacts cash hoarders and cash-reliant industries like real estate. It has no structural effect on public sector enterprise wealth as assets remain secure."
+                    },
+                    {
+                        q: "Which structural element tracks as a fundamental non-utterable graphic symbol asset under modern branding definitions?",
+                        o: ["The standard Brand Name asset entry", "The explicit Brand Mark design asset", "The text description found on product labels", "The generic ingredient registry entry"],
+                        a: 1,
+                        exp: "A Brand Mark is the visually distinct symbol, graphic design, or color pattern that establishes brand identity but cannot be spoken."
+                    },
+                    {
+                        q: "The operational framework known as Lean Manufacturing tracks historically as the latest strategic upgrade within which area?",
+                        o: ["Fayol's overall administrative theory framework", "Taylor's system of Scientific Management", "The human relations Hawthorne mapping school", "The digital marketing mix configuration schema"],
+                        a: 1,
+                        exp: "Lean Manufacturing, popularized by Toyota, is the modern, highly systematic evolution of Taylor's classic Scientific Management principles of waste eradication and process optimization."
+                    },
+                    {
+                        q: "The structural corporate function tracking direct accountability across operational areas with zero allowance for delegation is:",
+                        o: ["Corporate Responsibility maps", "Statutory Accountability frameworks", "Operational Authority routing lines", "Divisional functional delegation maps"],
+                        a: 1,
+                        exp: "While authority can be delegated and responsibility is assigned, Accountability is absolute. It rests entirely with the delegator and can never be delegated away."
+                    }
+                ]
+            },
+            bst2: {
+                title: "Business Studies High-Yield Variant 2 (Full Syllabus Focus)",
+                questions: [
+                    {
+                        q: "The administrative axiom tracking management focus states that it delivers results by making people's strengths effective and:",
+                        o: ["Their financial compensation profiles maximize automatically", "Their operational weaknesses completely irrelevant to performance", "Their trade union memberships highly structured and monitored", "Their individual task speeds accelerate to match assembly lines"],
+                        a: 1,
+                        exp: "As Peter Drucker noted, the purpose of management is to make people's strengths productive and their organizational weaknesses completely irrelevant."
+                    },
+                    {
+                        q: "What structural parameter represents the primary operational motive animating professional management structures?",
+                        o: ["Short-run profit maximization target tracking", "Service Motive prioritization tracks", "Unrestricted expansion of centralized authority power", "Eradication of lower-tier operational workforces"],
+                        a: 1,
+                        exp: "Unlike raw commercial speculation, true management as a professional discipline prioritizes service and long-term value delivery over simple short-run profit extraction."
+                    },
+                    {
+                        q: "Which specific business associations serve as the code-of-conduct enforcement frameworks across Indian corporate spaces?",
+                        o: ["SEBI and RBI statutory compliance blocks", "AIMA and professional management associations", "BSE and NSE financial market boards", "NSDL and CDSL depository network systems"],
+                        a: 1,
+                        exp: "While SEBI regulates markets, associations like AIMA (All India Management Association) draft the ethical codes of conduct and standards of management practice."
+                    },
+                    {
+                        q: "The concept stating that coordination unifies unrelated work elements into a singular purposeful activity means it serves as the:",
+                        o: ["Optional structural addition for large companies", "Essence of Management framework", "Initial planning stage variable node", "Evaluative control system check index"],
+                        a: 1,
+                        exp: "Coordination is not a separate function of management; it is the 'Essence of Management' required across all operational phases."
+                    },
+                    {
+                        q: "The comprehensive textbook tracking early scientific management titled 'Shop Floor Management' was authored exclusively by:",
+                        o: ["Henri Fayol", "F.W. Taylor", "Abraham Maslow", "David McClelland"],
+                        a: 1,
+                        exp: "Frederick Winslow Taylor compiled and published his extensive factory observations in his classic work 'Shop Floor Management' in 1903."
+                    },
+                    {
+                        q: "The specific year that marked the historic French publication of Henri Fayol's administrative management principles was:",
+                        o: ["1911", "1916", "1943", "1949"],
+                        a: 1,
+                        exp: "Henri Fayol's 'Administration Industrielle et Générale' was first published in French in 1916."
+                    },
+                    {
+                        q: "What strategic tool allows managers in a hierarchical scalar chain to execute rapid cross-communication during operational crises?",
+                        o: ["The centralized executive authorization note", "The Gang Plank quick communication shortcut", "The divisional structural modification route", "The management by exception culling sheet"],
+                        a: 1,
+                        exp: "Fayol's 'Gang Plank' allows immediate cross-level communication between peer-level managers during emergencies, bypassing the long scalar chain."
+                    },
+                    {
+                        q: "What specific conceptual core characterizes the analytical approach of Henri Fayol's management principles?",
+                        o: ["Inductive approach formulated from shop floor observations", "Deductive approach built from corporate executive experience", "Data-driven statistical error metric modeling", "Behavioral counseling hierarchy structures"],
+                        a: 1,
+                        exp: "Henri Fayol developed his principles based on a deductive approach, starting from the perspective of a top-level managing director down to departments."
+                    },
+                    {
+                        q: "The management model focusing on ways to eliminate managerial inconsistencies due to abuse of power is:",
+                        o: ["Taylor's Scientific Management framework", "Bureaucratic Organisation design approach", "The human relation Hawthorne mapping school", "The augmented humanism behavioral science framework"],
+                        a: 1,
+                        exp: "Max Weber's Bureaucratic Organisation model emphasizes strict rules, impersonal relationships, and formal hierarchy to eliminate arbitrary abuse of managerial authority."
+                    },
+                    {
+                        q: "The management theory phase tracking between 1920–1950 that prioritized human factors at work is categorized as:",
+                        o: ["Classical Management Theory architecture", "Neo-Classical Human Relation Approach framework", "Modern Operations Research design systems", "Lean Manufacturing statistical quality control"],
+                        a: 1,
+                        exp: "The Human Relation approach (Neo-Classical phase), which peaked between 1920 and 1950, prioritized social, emotional, and group factors at the workplace."
+                    },
+                    {
+                        q: "The specific management approach known as KAIZEN defines what operational priority across active corporate spaces?",
+                        o: ["Drastic structural downsizing to clear capital room", "Continuous change for the better or ongoing improvement", "The elimination of lower-level supervisory roles", "Sourcing raw material inputs exclusively via digital markets"],
+                        a: 1,
+                        exp: "Kaizen is a Japanese business philosophy focusing on continuous incremental improvements in processes, efficiency, and quality."
+                    },
+                    {
+                        q: "The behavioral science approach to management stands on which core underlying operational philosophy?",
+                        o: ["The rational economic view of labor optimization", "The framework of Humanism / Human Relations", "Data-driven error threshold optimization models", "Strict top-down centralized structural obedience patterns"],
+                        a: 1,
+                        exp: "The behavioral school emerged as an extension of the human relations movement, utilizing psychology and sociology to analyze motivation, leadership, and group behavior."
+                    },
+                    {
+                        q: "Who introduced the landmark 'Competency Approach' to Human Resource Development within organizational psychology fields?",
+                        o: ["Abraham Maslow", "David McClelland", "Stephen Covey", "Peter Drucker"],
+                        a: 1,
+                        exp: "David McClelland is widely credited with establishing the Competency movement in psychology, shifting focus toward measurable, task-specific competencies."
+                    },
+                    {
+                        q: "What historical timeline year marked the statutory conversion of SEBI into an empowered regulatory body with full legal standing?",
+                        o: ["1988", "1992", "1994", "2003"],
+                        a: 1,
+                        exp: "Established as a non-statutory body in 1988, SEBI was granted autonomous statutory powers through the SEBI Act on January 30, 1992."
+                    },
+                    {
+                        q: "The acronym 'NSDL' representing India's largest structural asset depository entity stands for:",
+                        o: ["National Security Department Ledger", "National Securities Depository Limited", "Network Security Deposit Logistics", "National Standardization of Digital Ledgers"],
+                        a: 1,
+                        exp: "NSDL stands for National Securities Depository Limited, which was established in 1996 as India's first electronic securities depository."
+                    },
+                    {
+                        q: "The secondary depository setup known as CDSL was programmatically promoted and backed by which market entity?",
+                        o: ["The National Stock Exchange (NSE)", "The Bombay Stock Exchange (BSE)", "The Reserve Bank of India (RBI)", "The Union Ministry of Finance administrative block"],
+                        a: 1,
+                        exp: "Central Depository Services (India) Limited (CDSL) was promoted and established under the backing of the Bombay Stock Exchange (BSE)."
+                    },
+                    {
+                        q: "The highly specialized financial intermediary market setup known as DFHI stands for:",
+                        o: ["Digital Financial Housing Institution", "Discount Finance House of India", "Derivative Financial Hedging Infrastructure", "Direct Funding Hub for Industries"],
+                        a: 1,
+                        exp: "DFHI stands for Discount Finance House of India, established in 1988 by the RBI to provide liquidity to the money market."
+                    },
+                    {
+                        q: "The marketing management philosophy focusing heavily on product affordability and systemic availability is the:",
+                        o: ["Societal Marketing layout structure", "Production Concept orientation philosophy", "Product Concept qualitative feature approach", "Selling Concept aggressive marketing approach"],
+                        a: 1,
+                        exp: "The Production Concept assumes consumers favor products that are widely available and highly affordable. Management focus is on high production efficiency and low costs."
+                    },
+                    {
+                        q: "The modern marketing philosophy that utilizes a holistic format prioritizing long-term consumer and societal welfare is the:",
+                        o: ["Aggressive Selling Concept orientation", "Production scalability mapping structure", "Societal Marketing Concept philosophy", "Local unbranded item tagging scheme"],
+                        a: 2,
+                        exp: "The Societal Marketing Concept holds that the organization's task is to deliver satisfaction in a way that preserves or enhances the consumer's and society's well-being."
+                    },
+                    {
+                        q: "Product grading execution frameworks across modern market spaces provide what specific operational value addition?",
+                        o: ["Establishes the verbal utterable component of brand equity", "Classifies products into distinct categories based on established quality characteristics", "Guarantees that a product complies with federal taxation rules", "Triggers immediate reductions in corporate working capital needs"],
+                        a: 1,
+                        exp: "Grading is the process of classifying products into pre-defined categories based on size, quality, or characteristics, ensuring consistency for buyers."
+                    },
+                    {
+                        q: "What structural tracking utility is programmatically added to logistics management via the use of Transportation assets?",
+                        o: ["Time Utility generation features", "Place Utility generation value additions", "Form Utility conversion parameters", "Possession Utility asset stabilization"],
+                        a: 1,
+                        exp: "Transportation moves goods from geographic areas of production to locations of consumer demand, creating Place Utility."
+                    },
+                    {
+                        q: "What specific labeling layout format is deployed when handling local unbranded everyday products like sugar or wheat?",
+                        o: ["Highly complex graphics-driven packages", "Simple unadorned tag layouts", "Registered trademark symbol integrations", "Holistic societal value statement plaques"],
+                        a: 1,
+                        exp: "Local unbranded goods (sugar, pulses, wheat) use simple, clear tag layouts indicating basic product specifications, weight, and price."
+                    },
+                    {
+                        q: "Branded consumer products require what type of visual packaging interface according to target marketing guidelines?",
+                        o: ["Simple unadorned descriptive labels", "Complex graphics-driven packaging profiles", "Zero exterior packaging to minimize supply cost", "Handwritten note insights tracking production origins"],
+                        a: 1,
+                        exp: "Branded consumer products use high-quality, complex, and graphics-driven packaging to stand out on retail shelves and build brand identity."
+                    },
+                    {
+                        q: "The explicit communication foundation governing all active human tasks within corporate boundaries was called the number one management problem by:",
+                        o: ["F.W. Taylor", "Henri Fayol", "Chester Barnard", "Stephen Covey"],
+                        a: 2,
+                        exp: "Chester Barnard pointed out that communication is the foundation of all cooperative organization activities and represents the number one management challenge."
+                    },
+                    {
+                        q: "When managing corporate funding configurations, increasing the use of debt assets lower overall capital costs provided that:",
+                        o: ["The cost of equity remains completely unaffected", "The corporate entity deletes its fixed assets matrix", "The market interest rate matches zero baseline metrics", "The enterprise switches to a multi-product divisional framework"],
+                        a: 0,
+                        exp: "Debt is cheaper than equity. Increasing debt lowers the weighted average cost of capital (WACC) as long as the financial risk does not cause equity holders to demand higher returns."
+                    },
+                    {
+                        q: "What structural reality characterizes the operational legal status of Trade Unions operating inside Japanese corporate ecosystems?",
+                        o: ["They command high conflict parameters to protect workers", "They are rendered functionally unnecessary by the paternalistic management style", "They operate as direct subsidiaries under federal ministry control", "They hold exclusive rights over corporate dividend selection parameters"],
+                        a: 1,
+                        exp: "Paternalistic Japanese management builds such strong shared bonds, extensive welfare, and lifetime safety nets that confrontational unionism is virtually unnecessary."
+                    },
+                    {
+                        q: "The administrative mechanism tracking operational management by exception handles which explicit dataset?",
+                        o: ["Every single functional performance entry logged during shifts", "Only significant deviations tracking beyond defined permissible boundaries", "The personal career development profiles of top-level executives", "The daily scheduling changes of shop floor workers"],
+                        a: 1,
+                        exp: "Management by Exception dictates that only major or critical deviations from standard performance targets should be escalated to top executives."
+                    },
+                    {
+                        q: "The operational management function described as an indispensable, evaluative checkpoint verifying if decisions match targets is:",
+                        o: ["Strategic Planning layouts", "Organising workforce setups", "Controlling evaluation structures", "Staffing configuration adjustments"],
+                        a: 2,
+                        exp: "Controlling is the checkpoint of management, evaluating actual results against target plans and initiating corrective actions."
+                    },
+                    {
+                        q: "The structural management process of Staffing encompasses which three core operational focus dimensions?",
+                        o: ["Sourcing, budgeting, and corporate asset liquidation", "Recruitment, Selection, and targeted Training interventions", "Advertising, product branding, and consumer dispute resolution", "Goal setting, policy design, and scalar chain enforcement"],
+                        a: 1,
+                        exp: "Staffing is the process of acquiring, developing, and maintaining a capable workforce, centered directly on Recruitment, Selection, and Training."
+                    },
+                    {
+                        q: "What structural variance separates the operational deployment of Staffing from Human Resource Management (HRM)?",
+                        o: ["Staffing handles manufacturing machinery while HRM handles office workers", "Staffing is typically deployed for small organizations while HRM scales for large enterprises", "Staffing operates strictly via deductive methods while HRM maps via inductive steps", "Staffing lacks clear career orientation values while HRM targets retention metrics"],
+                        a: 1,
+                        exp: "Staffing is a basic, functional management role for placing people into jobs. HRM is a broad, strategic department function suitable for larger, highly complex corporate operations."
+                    },
+                    {
+                        q: "The core metric tracking the total actual volume of employee resources currently available within a firm's system is the:",
+                        o: ["Workload analysis matrix output", "Workforce profile metric", "Staffing quota distribution map", "Functional foremanship index score"],
+                        a: 1,
+                        exp: "Workforce analysis reveals the number and type of human resources currently available inside the company."
+                    },
+                    {
+                        q: "The short-term corporate funding arena specializing in deploying capital assets with operational lifetimes under 1 year is the:",
+                        o: ["Primary Capital Market arena", "Secondary Equity Stock Market arena", "Money Market ecosystem", "Long-term corporate debenture tracking board"],
+                        a: 2,
+                        exp: "The Money Market is the financial arena dealing in highly liquid debt instruments with maturities of up to one year (short term)."
+                    },
+                    {
+                        q: "Which Money Market instrument functions as a self-liquidating trade asset to finance credit sales?",
+                        o: ["Federal Treasury Bills", "Corporate Commercial Bills (Trade Bills)", "Highly volatile Call Money assets", "Bank Certificates of Deposit entries"],
+                        a: 1,
+                        exp: "Commercial Bills (or Trade Bills) are short-term, negotiable, self-liquidating instruments used to finance the credit sales of firms."
+                    },
+                    {
+                        q: "What parameters govern the operational execution and repayment rules of Call Money assets?",
+                        o: ["Maturities spanning 1 to 15 days, repayable on demand between banking entities", "Fixed lock-in periods extending across exactly 91 to 364 days", "Unrestricted credit lines open for corporate equity investment purposes", "Collateralized debt notes matching the bank repo rate precisely"],
+                        a: 0,
+                        exp: "Call Money is short-term finance repayable on demand, with a maturity period of 1 to 15 days, used primarily for inter-bank liquidity balancing."
+                    },
+                    {
+                        q: "What specific parameter tracks as the absolute upper boundary governing the market pricing configurations for any product?",
+                        o: ["The variable product manufacturing cost base floor", "The explicit parameters of Utility and Consumer Demand", "The statutory safety limit set by federal price control boards", "The total asset value logged on the corporate capital structure ledger"],
+                        a: 1,
+                        exp: "While the product cost determines the lower boundary/floor, the utility and intensity of demand from consumers set the upper boundary/limit of product price."
+                    },
+                    {
+                        q: "The foundational statutory body created by the Central Government to process consumer protection cases up to 1 crore is the:",
+                        o: ["National Redressal Commission board", "State Consumer Disputes Forum panel", "District Forum three-tier machinery structure", "Central Consumer Protection Authority high court"],
+                        a: 2,
+                        exp: "Under the updated Consumer Protection Act of 2019, the District Commission (District Forum) has jurisdiction to entertain consumer complaints up to a value of ₹1 Crore."
+                    },
+                    {
+                        q: "The structural three-tier consumer redressal forum setup mandates what specific inclusion across its composition?",
+                        o: ["Must include at least one certified financial market accountant", "Must feature at least one woman member within its active composition", "Must be chaired exclusively by an active Reserve Bank governor", "Must contain direct representatives from registered corporate business associations"],
+                        a: 1,
+                        exp: "By law, the consumer redressal forums (at District, State, and National levels) must feature at least one qualified woman member within their executive committees."
+                    },
+                    {
+                        q: "The promotional campaign 'Jago Grahak Jago' was engineered and rolled out across India by which specific body?",
+                        o: ["The Securities and Exchange Board of India (SEBI)", "The Department of Consumer Affairs (G.O.I.)", "The Federation of Indian Chambers of Commerce and Industry", "The national financial switch network engineering center"],
+                        a: 1,
+                        exp: "The highly successful 'Jago Grahak Jago' (Wake Up, Consumer, Wake Up) media awareness campaign was launched and run by the Ministry/Department of Consumer Affairs, Government of India."
+                    },
+                    {
+                        q: "What specific conceptual definition maps the systemic essence of 'Entrepreneurship' according to target class criteria?",
+                        o: ["Engaging in zero-risk administrative maintenance tasks", "The explicit capacity and willingness for Risk and Uncertainty Bearing", "Managing corporate equity distributions inside secondary markets exclusively", "The replication of established foreign industrial product configurations"],
+                        a: 1,
+                        exp: "At its core, entrepreneurship is the capacity, motivation, and willingness to organize, develop, and manage a business venture along with its risks and uncertainties."
+                    },
+                    {
+                        q: "In the complete absence of active entrepreneurial intervention, physical matter and natural resources fail to transform into:",
+                        o: ["Fixed capital ledger liabilities", "Systemic market Innovations", "Unbranded daily consumable tag items", "Depreciated production factory structures"],
+                        a: 1,
+                        exp: "Resources remain raw and inert. It takes the visionary, risk-bearing, and creative drive of an entrepreneur to convert them into real market innovations and wealth."
+                    },
+                    {
+                        q: "What core motivational tracking driver serves as the true primary animator for an entrepreneur?",
+                        o: ["A high psychological need for generalized social status", "The foundational desire for Autonomy and Independence", "Securing absolute political power across regional administrative zones", "Minimizing daily physical work metrics across active operations"],
+                        a: 1,
+                        exp: "Research shows that the strongest psychological driver for starting an enterprise is the desire for autonomy, independence, and the freedom to create one's own success."
+                    },
+                    {
+                        q: "What functional communication tools serve as the core network techniques used in corporate planning and controlling?",
+                        o: ["Simple tags and complex graphic catalogs", "PERT/CPM framework models alongside Management Information Systems (MIS)", "Paternalistic style counseling protocols and suggestion files", "The corporate scalar chain framework grid lines"],
+                        a: 1,
+                        exp: "Network-based planning and control techniques like PERT (Program Evaluation and Review Technique) and CPM (Critical Path Method), alongside robust MIS databases, are standard tools used to link planning and control functions."
+                    },
+                    {
+                        q: "The administrative principle stating that organizational authority flows down while coordination operates from top-to-bottom is:",
+                        o: ["The structural principle of Centralisation", "The statutory definition of Authority and Coordination mechanics", "The law of variable corporate supervision scales", "The operational rule of divisional structure alignment"],
+                        a: 1,
+                        exp: "Authority flows downward along the hierarchy, and coordination acts as the binding force linking individual activities vertically and horizontally."
+                    },
+                    {
+                        q: "When evaluating structural asset accounts, a specialized Demat Account tracks legally as what type of asset record?",
+                        o: ["A basic Share Application Account", "A Beneficial Owner Account entry", "A standard corporate personal expense account mapping", "A short-term commercial banking derivative deposit entry"],
+                        a: 1,
+                        exp: "A dematerialized (Demat) account is officially and legally classified as a Beneficial Owner Account, used to hold securities in electronic form."
+                    },
+                    {
+                        q: "The management tracking error that confuses the operational path of a Production Cycle with a Business Cycle fails because:",
+                        o: ["Production Cycle tracks the conversion phase from raw material to finished goods", "Production Cycle tracks the macro inflation adjustments of consumer markets", "Business Cycle tracks the daily attendance logs of shop floor workers", "Business Cycle tracks the timeline lifetime of automated factory machinery"],
+                        a: 0,
+                        exp: "The Production Cycle is the micro phase representing the duration of converting raw material into finished goods. The Business Cycle refers to macro fluctuations in overall economic activity."
+                    },
+                    {
+                        q: "A specific operational framework that handles recruitment with a positive focus contrast with selection because:",
+                        o: ["Recruitment seeks to attract candidates while Selection eliminates unsuitable options", "Recruitment terminates poor workers while Selection onboard management executives", "Recruitment tracks via deductive approaches while Selection works via inductive steps", "Recruitment is an exclusive task handled by middle-tier plant superintendents"],
+                        a: 0,
+                        exp: "Recruitment is called a positive process because it encourages maximum candidates to apply, whereas Selection is a negative process because it screens, filters, and rejects candidates to narrow down to the best fit."
+                    },
+                    {
+                        q: "The organizational structure that makes it highly straightforward to pinpoint operational responsibility across complex multi-product lines is the:",
+                        o: ["Functional structural layout design", "Divisional Structure framework layout", "Centralized top-down command grid matrix", "The matrix-based network model system"],
+                        a: 1,
+                        exp: "A Divisional Structure groups activities based on products, making it straightforward to pinpoint performance, revenue, and product responsibility."
+                    },
+                    {
+                        q: "What specific asset status applies to a standard Share Application Account used within primary markets?",
+                        o: ["Tracks as a beneficial owner account entry", "Tracks structurally as a Personal Account mapping", "Represents a short-term money market instrument option", "Functions as an explicit corporate fixed liability entry"],
+                        a: 1,
+                        exp: "Share Application accounts are classified as Personal Accounts under corporate ledger accounting parameters."
+                    },
+                    {
+                        q: "What structural dynamic occurs across real estate valuations during a national implementation of Demonetisation?",
+                        o: ["Real estate values increase exponentially due to cash storage shifts", "Real estate pricing structures experience a marked downward fall", "Real estate asset parameters lock into permanent unalterable values", "Real estate wealth merges into public sector enterprise ledgers"],
+                        a: 1,
+                        exp: "Demonetisation leads to a contraction in cash liquidity, which systematically drives down overvalued assets such as land and real estate."
+                    },
+                    {
+                        q: "The management evaluation framework checking if decisions have been translated into desired actions is:",
+                        o: ["Planning design layouts", "Organising structural pathways", "Controlling framework evaluation matrices", "Staffing onboarding channels"],
+                        a: 2,
+                        exp: "Controlling monitors activities to ensure that decisions and plans are executed as intended and that correct actions are taken in case of deviations."
+                    }
+                ]
+            }
+        };
+
+        // Application State
+        let selectedExamKey = "";
+        let currentQuestionsList = [];
+        let activeQuestionIndex = 0;
+        let selectedAnswers = {}; // {qIndex: optionIndex}
+        let questionStatuses = []; // Array of NTA codes: 'not-visited', 'not-answered', 'answered', 'marked-review', 'answered-marked-review'
+        let timeRemainingSeconds = 3600; // 60 minutes
+        let timerInterval = null;
+
+        // Init Lucide Icons and server clock
+        window.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            
+            // Server Clock ticker simulated
+            setInterval(() => {
+                const now = new Date();
+                document.getElementById('server-clock').innerText = now.toTimeString().split(' ')[0];
+            }, 1000);
+        });
+
+        // Launch exam and switch views
+        function initializeTestLaunch(examKey) {
+            selectedExamKey = examKey;
+            currentQuestionsList = mockTestBank[examKey].questions;
+            activeQuestionIndex = 0;
+            selectedAnswers = {};
+            
+            // Initialize statuses
+            questionStatuses = new Array(currentQuestionsList.length).fill('not-visited');
+            questionStatuses[0] = 'not-answered'; // Visited the first question immediately
+            
+            timeRemainingSeconds = 3600; // 60 minutes
+
+            // UI updates
+            document.getElementById('current-subject-label').innerText = mockTestBank[examKey].title;
+            document.getElementById('palette-subject-header').innerText = "Question Palette";
+            
+            document.getElementById('view-dashboard').classList.add('hidden');
+            document.getElementById('view-results').classList.add('hidden');
+            document.getElementById('view-exam-cbt').classList.remove('hidden');
+
+            renderPaletteGrid();
+            renderActiveQuestion();
+            startCountdownTimer();
+        }
+
+        // Active question rendering
+        function renderActiveQuestion() {
+            const viewport = document.getElementById('question-text-viewport');
+            const item = currentQuestionsList[activeQuestionIndex];
+            const currentSelectedOpt = selectedAnswers[activeQuestionIndex];
+
+            // Render content
+            let html = `
+                <div class="space-y-4">
+                    <div class="text-xs font-bold text-slate-400 tracking-wider">QUESTION NO. ${activeQuestionIndex + 1}</div>
+                    <p class="text-base sm:text-lg font-bold text-slate-800 leading-relaxed">${item.q}</p>
+                    <div class="space-y-2.5 mt-4">
+            `;
+
+            item.o.forEach((optionText, optIdx) => {
+                const isSelected = currentSelectedOpt === optIdx;
+                html += `
+                    <label onclick="selectOption(${optIdx})" class="flex items-center gap-3 p-3.5 rounded-lg border-2 ${isSelected ? 'border-blue-600 bg-blue-50/70 text-blue-900 font-semibold' : 'border-slate-200 hover:border-slate-300 hover:bg-slate-50'} cursor-pointer transition-all">
+                        <span class="w-6 h-6 rounded-full border-2 flex items-center justify-center text-xs font-bold shrink-0 ${isSelected ? 'border-blue-600 bg-blue-600 text-white' : 'border-slate-400 text-slate-500'}">
+                            ${String.fromCharCode(65 + optIdx)}
+                        </span>
+                        <span class="text-sm sm:text-base">${optionText}</span>
+                    </label>
+                `;
+            });
+
+            html += `
+                    </div>
+                </div>
+            `;
+            viewport.innerHTML = html;
+
+            // Render current badge state
+            const badge = document.getElementById('current-question-state-badge');
+            const status = questionStatuses[activeQuestionIndex];
+            
+            if (status === 'answered') {
+                badge.innerText = "Answered";
+                badge.className = "font-bold text-green-600";
+            } else if (status === 'marked-review') {
+                badge.innerText = "Marked for Review";
+                badge.className = "font-bold text-purple-600";
+            } else if (status === 'answered-marked-review') {
+                badge.innerText = "Answered & Marked";
+                badge.className = "font-bold text-indigo-500";
+            } else {
+                badge.innerText = "Not Answered";
+                badge.className = "font-bold text-red-600";
+            }
+
+            // Sync visual palette selection
+            renderPaletteGrid();
+        }
+
+        // Render palette items
+        function renderPaletteGrid() {
+            const grid = document.getElementById('palette-grid-viewport');
+            grid.innerHTML = "";
+
+            currentQuestionsList.forEach((_, idx) => {
+                const status = questionStatuses[idx];
+                let bgClass = "bg-slate-100 hover:bg-slate-200 border-slate-300 text-slate-700"; // not-visited
+                let markerDot = "";
+                let isActive = idx === activeQuestionIndex;
+
+                if (status === 'not-answered') {
+                    bgClass = "bg-red-600 text-white border-red-700";
+                } else if (status === 'answered') {
+                    bgClass = "bg-green-600 text-white border-green-700";
+                } else if (status === 'marked-review') {
+                    bgClass = "bg-purple-600 text-white border-purple-700";
+                } else if (status === 'answered-marked-review') {
+                    bgClass = "bg-purple-600 text-white border-purple-700 relative";
+                    markerDot = `<span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 bg-green-500 rounded-full border border-white"></span>`;
+                }
+
+                const button = document.createElement('button');
+                button.className = `w-10 h-10 rounded-md font-bold text-xs flex items-center justify-center shadow-sm border transition-all ${bgClass} ${isActive ? 'ring-2 ring-blue-600 ring-offset-2 scale-115' : ''}`;
+                button.innerHTML = `${idx + 1}${markerDot}`;
+                button.onclick = () => jumpToQuestion(idx);
+                grid.appendChild(button);
+            });
+
+            // Update legend indicator counts
+            const counts = { 'not-visited': 0, 'not-answered': 0, 'answered': 0, 'marked-review': 0, 'answered-marked-review': 0 };
+            questionStatuses.forEach(s => {
+                if (counts[s] !== undefined) counts[s]++;
+                else counts['not-visited']++;
+            });
+            const setLegend = (id, val) => { const el = document.getElementById(id); if (el) el.innerText = val; };
+            setLegend('legend-count-not-visited',     counts['not-visited']);
+            setLegend('legend-count-not-answered',    counts['not-answered']);
+            setLegend('legend-count-answered',        counts['answered']);
+            setLegend('legend-count-marked-review',   counts['marked-review']);
+            setLegend('legend-count-answered-marked', counts['answered-marked-review']);
+        }
+
+        // Handles jumping to another question via palette click
+        function jumpToQuestion(idx) {
+            // Update current status if not answered before leaving
+            const currentStatus = questionStatuses[activeQuestionIndex];
+            if (currentStatus === 'not-visited') {
+                questionStatuses[activeQuestionIndex] = 'not-answered';
+            }
+
+            activeQuestionIndex = idx;
+            if (questionStatuses[activeQuestionIndex] === 'not-visited') {
+                questionStatuses[activeQuestionIndex] = 'not-answered';
+            }
+            renderActiveQuestion();
+        }
+
+        // Action when student clicks on a choice
+        function selectOption(optIdx) {
+            selectedAnswers[activeQuestionIndex] = optIdx;
+            
+            // Auto update status matching
+            const currentStatus = questionStatuses[activeQuestionIndex];
+            if (currentStatus === 'marked-review' || currentStatus === 'answered-marked-review') {
+                questionStatuses[activeQuestionIndex] = 'answered-marked-review';
+            } else {
+                questionStatuses[activeQuestionIndex] = 'answered';
+            }
+            renderActiveQuestion();
+        }
+
+        // Action Buttons from CBT Footer
+        function actionSaveAndNext() {
+            const answerSelected = selectedAnswers[activeQuestionIndex] !== undefined;
+            if (answerSelected) {
+                questionStatuses[activeQuestionIndex] = 'answered';
+            } else {
+                questionStatuses[activeQuestionIndex] = 'not-answered';
+            }
+
+            navigateQuestion(1);
+        }
+
+        function actionClearResponse() {
+            delete selectedAnswers[activeQuestionIndex];
+            questionStatuses[activeQuestionIndex] = 'not-answered';
+            renderActiveQuestion();
+        }
+
+        function actionMarkForReview() {
+            const answerSelected = selectedAnswers[activeQuestionIndex] !== undefined;
+            if (answerSelected) {
+                questionStatuses[activeQuestionIndex] = 'answered-marked-review';
+            } else {
+                questionStatuses[activeQuestionIndex] = 'marked-review';
+            }
+
+            navigateQuestion(1);
+        }
+
+        // General Navigation stepper
+        function navigateQuestion(direction) {
+            const target = activeQuestionIndex + direction;
+            if (target >= 0 && target < currentQuestionsList.length) {
+                activeQuestionIndex = target;
+                if (questionStatuses[activeQuestionIndex] === 'not-visited') {
+                    questionStatuses[activeQuestionIndex] = 'not-answered';
+                }
+                renderActiveQuestion();
+            }
+        }
+
+        // Countdown Engine
+        function startCountdownTimer() {
+            if (timerInterval) clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                timeRemainingSeconds--;
+                if (timeRemainingSeconds <= 0) {
+                    clearInterval(timerInterval);
+                    alert("Time has elapsed! Your test is automatically saved and submitting.");
+                    executeTestSubmission();
+                    return;
+                }
+                const mins = Math.floor(timeRemainingSeconds / 60);
+                const secs = timeRemainingSeconds % 60;
+                document.getElementById('cbt-countdown-timer').innerText = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+            }, 1000);
+        }
+
+        // Modal triggers
+        function confirmSubmitTestModal() {
+            let answered = 0;
+            currentQuestionsList.forEach((_, idx) => {
+                if (selectedAnswers[idx] !== undefined) answered++;
+            });
+
+            document.getElementById('modal-answered-count').innerText = answered;
+            document.getElementById('modal-unanswered-count').innerText = currentQuestionsList.length - answered;
+            document.getElementById('submit-confirm-modal').classList.remove('hidden');
+        }
+
+        function closeSubmitConfirmModal() {
+            document.getElementById('submit-confirm-modal').classList.add('hidden');
+        }
+
+        // Metric Score processing
+        function executeTestSubmission() {
+            clearInterval(timerInterval);
+            closeSubmitConfirmModal();
+
+            let correct = 0;
+            let incorrect = 0;
+            let unattempted = 0;
+            let totalEvaluated = currentQuestionsList.length;
+
+            currentQuestionsList.forEach((item, idx) => {
+                const userChoice = selectedAnswers[idx];
+                if (userChoice === undefined) {
+                    unattempted++;
+                } else if (userChoice === item.a) {
+                    correct++;
+                } else {
+                    incorrect++;
+                }
+            });
+
+            const finalMarks = (correct * 5) - (incorrect * 1);
+            const accuracy = totalEvaluated > 0 ? Math.round((correct / totalEvaluated) * 100) : 0;
+
+            // Scorecard Updates
+            document.getElementById('results-exam-title').innerText = mockTestBank[selectedExamKey].title;
+            document.getElementById('result-score-marks').innerText = `${finalMarks} / 250`;
+            document.getElementById('accuracy-percentage').innerText = `${accuracy}%`;
+            
+            document.getElementById('stat-correct').innerText = correct;
+            document.getElementById('stat-incorrect').innerText = incorrect;
+            document.getElementById('stat-unattempted').innerText = unattempted;
+            document.getElementById('stat-total-attempted').innerText = `${50 - unattempted} / 50`;
+
+            // Build analytical Review List with rich feedback
+            const container = document.getElementById('itemized-analysis-container');
+            container.innerHTML = "";
+
+            currentQuestionsList.forEach((item, idx) => {
+                const userChoice = selectedAnswers[idx];
+                const isCorrect = userChoice === item.a;
+                const isUnattempted = userChoice === undefined;
+
+                let stateBadge = `<span class="bg-red-100 text-red-800 text-xs font-bold px-2.5 py-1 rounded flex items-center gap-1 w-fit"><i data-lucide="x" class="w-3.5 h-3.5"></i> Incorrect</span>`;
+                if (isCorrect) {
+                    stateBadge = `<span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-1 rounded flex items-center gap-1 w-fit"><i data-lucide="check" class="w-3.5 h-3.5"></i> Correct</span>`;
+                } else if (isUnattempted) {
+                    stateBadge = `<span class="bg-slate-100 text-slate-800 text-xs font-bold px-2.5 py-1 rounded flex items-center gap-1 w-fit"><i data-lucide="minus" class="w-3.5 h-3.5"></i> Unattempted</span>`;
+                }
+
+                const questionBlock = document.createElement('div');
+                questionBlock.className = "py-6 first:pt-0";
+                questionBlock.innerHTML = `
+                    <div class="space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="text-xs font-bold text-slate-400">Question ${idx + 1} of 50</span>
+                            ${stateBadge}
+                        </div>
+                        <p class="text-sm sm:text-base font-bold text-slate-800">${item.q}</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-2">
+                            <div class="p-3 rounded-lg border ${isUnattempted ? 'bg-slate-50 border-slate-200' : isCorrect ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-red-50 border-red-200 text-red-900'}">
+                                <span class="text-[10px] font-bold block uppercase text-slate-500">Your Selection</span>
+                                <span class="text-sm font-semibold">${isUnattempted ? 'None Selected' : item.o[userChoice]}</span>
+                            </div>
+                            <div class="p-3 rounded-lg border bg-blue-50 border-blue-200 text-blue-950">
+                                <span class="text-[10px] font-bold block uppercase text-blue-500">Correct Solution Keys</span>
+                                <span class="text-sm font-semibold">${item.o[item.a]}</span>
+                            </div>
+                        </div>
+                        <div class="bg-slate-50 border-l-4 border-slate-300 p-3.5 rounded-r-lg text-xs text-slate-600 leading-relaxed italic">
+                            <strong>Note Insights:</strong> ${item.exp}
+                        </div>
+                    </div>
+                `;
+                container.appendChild(questionBlock);
+            });
+
+            // Refresh icons and transition views
+            setTimeout(() => {
+                lucide.createIcons();
+            }, 50);
+
+            document.getElementById('view-exam-cbt').classList.add('hidden');
+            document.getElementById('view-results').classList.remove('hidden');
+        }
+
+        function backToDashboard() {
+            document.getElementById('view-results').classList.add('hidden');
+            document.getElementById('view-dashboard').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
